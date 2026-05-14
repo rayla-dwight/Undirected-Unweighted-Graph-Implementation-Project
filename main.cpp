@@ -7,6 +7,8 @@
 * topics, materials, and best practices covered in this course.
 ***********************************************************/
 
+#include "main.h"
+
 int main() {
     /* *************************************************************************
     * This function is the application driver. It rigorously and dynamically
