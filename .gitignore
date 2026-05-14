@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Unignore only what we need
+!*.gitignore
+!*.md
+!*.h
+!*.cpp
+!*.pdf
