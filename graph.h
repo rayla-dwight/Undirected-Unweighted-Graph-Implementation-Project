@@ -15,42 +15,56 @@ class Graph {
 
 public:
     /************************
-    Constructor/Deconstructor
+    Constructor/Destructor
     ************************/
-
+    Graph();
+    ~Graph();
 
     /****************
     Getters/Accessors
     ****************/
-
-
+    bool containsVertex(int) const;
+    bool hasEdge(int, int) const;
+    bool getVertexData(int, string&) const;
+    bool isEmpty() const;
+    int getVertexCount() const;
+    int getEdgeCount() const;
+    bool isConnected() const;
+    vector<int> breadthFirstTraversal(int) const;
+    vector<int> depthFirstTraversal(int) const;
 
     /***************
     Setters/Mutators
     ***************/
-
+    bool addVertex(int, string);
+    bool addEdge(int, int);
+    bool removeVertex(int);
+    bool removeEdge(int, int);
+    bool setVertexData(int, string);
+    void clear();
 
     /************
     Print Methods
     ************/
-
+    void printGraph() const;
 
 private:
-
     /*********
     Attributes
     *********/
-
+    vector<VertexNode> vertices;
 
     /****************
     Getters/Accessors
     ****************/
-
+    int findVertex(int) const;
+    bool isNeighbor(int, int) const;
+    void depthFirstTraversalHelper(int, vector<int>&) const;
 
     /***************
     Setters/Mutators
     ***************/
-
+    void removeNeighbor(int, int);
 
 };
 
