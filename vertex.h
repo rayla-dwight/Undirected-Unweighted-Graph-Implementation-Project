@@ -9,7 +9,9 @@
 #define VERTEX_DATA_H
 
 #include <string>
+#include <vector>
 using std::string;
+using std::vector;
 
 struct Vertex {
     int id;
@@ -17,8 +19,8 @@ struct Vertex {
 };
 
 struct VertexNode {
-    Vertex data;
-    VertexNode *left, *right;
+    Vertex vertex;
+    vector<int> neighbors;
 };
 
 #endif //VERTEX_DATA_H
