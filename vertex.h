@@ -2,7 +2,7 @@
 * Name: Rayla Dwight
 * Assignment: COSC-2436 Final Project - Graphs
 * Purpose: Header file for the data structs necessary to create
-* vertexes for the graph.
+* vertices for the graph.
 ***********************************************************/
 
 #ifndef VERTEX_DATA_H
