@@ -15,7 +15,7 @@ using std::vector;
 
 struct Vertex {
     int id;
-    string information;
+    string data;
 };
 
 struct VertexNode {
