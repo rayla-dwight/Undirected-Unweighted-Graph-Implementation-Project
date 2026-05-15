@@ -164,3 +164,32 @@ int findOracleVertex(const std::vector<int>& oracleIds, int id) {
 
     return index;
 }
+
+bool oracleHasEdge(const std::vector<int>& oracleIds,
+                   const std::vector<std::vector<int>>& oracleNeighbors,
+                   int id1,
+                   int id2) {
+    /*************************************************
+    * Determines whether the oracle graph contains an edge.
+    *
+    * @param (vector<int>) oracleIds : vector of expected vertex ids
+    * @param (vector<vector<int>>) oracleNeighbors : vector of expected neighbor lists
+    * @param (int) id1 : id of the first vertex
+    * @param (int) id2 : id of the second vertex
+    * @return (bool) edgeExists : true if the oracle contains the edge
+    * @exception na : na
+    * @note Checks both directions because the graph is undirected.
+    *************************************************/
+    bool edgeExists = false;
+    int index1 = findOracleVertex(oracleIds, id1);
+    int index2 = findOracleVertex(oracleIds, id2);
+
+    if (index1 >= 0 && index2 >= 0) {
+        if (vectorContains(oracleNeighbors[index1], id2) &&
+            vectorContains(oracleNeighbors[index2], id1)) {
+            edgeExists = true;
+            }
+    }
+
+    return edgeExists;
+}
