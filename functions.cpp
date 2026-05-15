@@ -2300,3 +2300,62 @@ void testGraphIsConnectedAfterAddingBridge() {
 
     printTestResult("testGraphIsConnectedAfterAddingBridge", passed);
 }
+
+void testGraphIsConnectedAfterRemovingBridge() {
+    /*************************************************
+    * Tests isConnected after removing a bridge edge.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Removing bridge edge 2-3 disconnects the graph.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 3);
+    graph.addEdge(3, 4);
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected graph to be connected before bridge removal.");
+    }
+
+    if (!graph.removeEdge(2, 3)) {
+        passed = false;
+        printFailureDetail("Expected bridge edge 2-3 to be removed successfully.");
+    }
+
+    if (graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected graph to become disconnected after removing bridge edge 2-3.");
+    }
+
+    if (graph.hasEdge(2, 3) || graph.hasEdge(3, 2)) {
+        passed = false;
+        printFailureDetail("Expected bridge edge 2-3 to be absent after removal.");
+    }
+
+    if (!graph.hasEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to remain after bridge removal.");
+    }
+
+    if (!graph.hasEdge(3, 4)) {
+        passed = false;
+        printFailureDetail("Expected edge 3-4 to remain after bridge removal.");
+    }
+
+    if (graph.getEdgeCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 2 after removing one bridge from three edges.");
+    }
+
+    printTestResult("testGraphIsConnectedAfterRemovingBridge", passed);
+}
