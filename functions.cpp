@@ -1725,3 +1725,42 @@ void testGraphBreadthFirstTraversalOnEmptyGraph() {
 
     printTestResult("testGraphBreadthFirstTraversalOnEmptyGraph", passed);
 }
+
+void testGraphBreadthFirstTraversalMissingStart() {
+    /*************************************************
+    * Tests BFS traversal when the start vertex is missing.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Expects an empty traversal result without modifying the graph.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::vector<int> actual;
+    std::vector<int> expected;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addEdge(1, 2);
+
+    actual = graph.breadthFirstTraversal(999);
+
+    if (!vectorsMatch(actual, expected)) {
+        passed = false;
+        printFailureDetail("Expected BFS from missing start vertex to return empty vector.");
+        std::cout << "Expected: ";
+        printVector(expected);
+        std::cout << std::endl;
+        std::cout << "Actual:   ";
+        printVector(actual);
+        std::cout << std::endl;
+    }
+
+    if (graph.getVertexCount() != 2 || graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected missing-start BFS to leave graph unchanged.");
+    }
+
+    printTestResult("testGraphBreadthFirstTraversalMissingStart", passed);
+}
