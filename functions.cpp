@@ -2436,3 +2436,180 @@ void testGraphPrintPopulated() {
 
     printTestResult("testGraphPrintPopulated", passed);
 }
+
+// Deterministic test runner
+void runGraphDeterministicTests() {
+    /*************************************************
+    * Runs all deterministic Graph tests.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Executes all explicit Graph test cases in sequence.
+    *************************************************/
+    printSectionHeader("GRAPH DETERMINISTIC TESTS");
+
+    printSectionHeader("CONSTRUCTOR AND EMPTY GRAPH TESTS");
+
+    printTestHeader("testGraphStartsEmpty");
+    testGraphStartsEmpty();
+
+    printTestHeader("testGraphClearOnEmptyGraph");
+    testGraphClearOnEmptyGraph();
+
+    printSectionHeader("VERTEX OPERATION TESTS");
+
+    printTestHeader("testGraphAddSingleVertex");
+    testGraphAddSingleVertex();
+
+    printTestHeader("testGraphAddMultipleVertices");
+    testGraphAddMultipleVertices();
+
+    printTestHeader("testGraphRejectDuplicateVertex");
+    testGraphRejectDuplicateVertex();
+
+    printTestHeader("testGraphRejectEmptyVertexData");
+    testGraphRejectEmptyVertexData();
+
+    printTestHeader("testGraphGetExistingVertexData");
+    testGraphGetExistingVertexData();
+
+    printTestHeader("testGraphGetMissingVertexData");
+    testGraphGetMissingVertexData();
+
+    printTestHeader("testGraphSetExistingVertexData");
+    testGraphSetExistingVertexData();
+
+    printTestHeader("testGraphSetMissingVertexData");
+    testGraphSetMissingVertexData();
+
+    printTestHeader("testGraphRejectSetEmptyVertexData");
+    testGraphRejectSetEmptyVertexData();
+
+    printTestHeader("testGraphRemoveExistingVertex");
+    testGraphRemoveExistingVertex();
+
+    printTestHeader("testGraphRemoveMissingVertex");
+    testGraphRemoveMissingVertex();
+
+    printTestHeader("testGraphRemoveIsolatedVertex");
+    testGraphRemoveIsolatedVertex();
+
+    printTestHeader("testGraphVertexCountAccuracy");
+    testGraphVertexCountAccuracy();
+
+    printSectionHeader("EDGE OPERATION TESTS");
+
+    printTestHeader("testGraphAddSingleEdge");
+    testGraphAddSingleEdge();
+
+    printTestHeader("testGraphAddMultipleEdges");
+    testGraphAddMultipleEdges();
+
+    printTestHeader("testGraphRejectDuplicateEdge");
+    testGraphRejectDuplicateEdge();
+
+    printTestHeader("testGraphRejectSelfEdge");
+    testGraphRejectSelfEdge();
+
+    printTestHeader("testGraphRejectEdgeWithMissingFirstVertex");
+    testGraphRejectEdgeWithMissingFirstVertex();
+
+    printTestHeader("testGraphRejectEdgeWithMissingSecondVertex");
+    testGraphRejectEdgeWithMissingSecondVertex();
+
+    printTestHeader("testGraphRejectEdgeWithBothVerticesMissing");
+    testGraphRejectEdgeWithBothVerticesMissing();
+
+    printTestHeader("testGraphRemoveExistingEdge");
+    testGraphRemoveExistingEdge();
+
+    printTestHeader("testGraphRemoveMissingEdge");
+    testGraphRemoveMissingEdge();
+
+    printTestHeader("testGraphRemoveSelfEdge");
+    testGraphRemoveSelfEdge();
+
+    printTestHeader("testGraphEdgeCountAccuracy");
+    testGraphEdgeCountAccuracy();
+
+    printSectionHeader("VERTEX REMOVAL INTEGRITY TESTS");
+
+    printTestHeader("testGraphRemoveVertexRemovesIncidentEdges");
+    testGraphRemoveVertexRemovesIncidentEdges();
+
+    printTestHeader("testGraphRemoveCenterVertexFromStar");
+    testGraphRemoveCenterVertexFromStar();
+
+    printTestHeader("testGraphRemoveVertexFromChain");
+    testGraphRemoveVertexFromChain();
+
+    printTestHeader("testGraphRemoveVertexFromCycle");
+    testGraphRemoveVertexFromCycle();
+
+    printTestHeader("testGraphRemoveVertexMaintainsOtherEdges");
+    testGraphRemoveVertexMaintainsOtherEdges();
+
+    printSectionHeader("TRAVERSAL TESTS");
+
+    printTestHeader("testGraphBreadthFirstTraversalOnEmptyGraph");
+    testGraphBreadthFirstTraversalOnEmptyGraph();
+
+    printTestHeader("testGraphBreadthFirstTraversalMissingStart");
+    testGraphBreadthFirstTraversalMissingStart();
+
+    printTestHeader("testGraphBreadthFirstTraversalSingleVertex");
+    testGraphBreadthFirstTraversalSingleVertex();
+
+    printTestHeader("testGraphBreadthFirstTraversalConnectedGraph");
+    testGraphBreadthFirstTraversalConnectedGraph();
+
+    printTestHeader("testGraphBreadthFirstTraversalDisconnectedGraph");
+    testGraphBreadthFirstTraversalDisconnectedGraph();
+
+    printTestHeader("testGraphDepthFirstTraversalOnEmptyGraph");
+    testGraphDepthFirstTraversalOnEmptyGraph();
+
+    printTestHeader("testGraphDepthFirstTraversalMissingStart");
+    testGraphDepthFirstTraversalMissingStart();
+
+    printTestHeader("testGraphDepthFirstTraversalSingleVertex");
+    testGraphDepthFirstTraversalSingleVertex();
+
+    printTestHeader("testGraphDepthFirstTraversalConnectedGraph");
+    testGraphDepthFirstTraversalConnectedGraph();
+
+    printTestHeader("testGraphDepthFirstTraversalDisconnectedGraph");
+    testGraphDepthFirstTraversalDisconnectedGraph();
+
+    printSectionHeader("CONNECTEDNESS TESTS");
+
+    printTestHeader("testGraphIsConnectedEmptyGraph");
+    testGraphIsConnectedEmptyGraph();
+
+    printTestHeader("testGraphIsConnectedSingleVertex");
+    testGraphIsConnectedSingleVertex();
+
+    printTestHeader("testGraphIsConnectedSimpleConnectedGraph");
+    testGraphIsConnectedSimpleConnectedGraph();
+
+    printTestHeader("testGraphIsConnectedDisconnectedGraph");
+    testGraphIsConnectedDisconnectedGraph();
+
+    printTestHeader("testGraphIsConnectedWithIsolatedVertex");
+    testGraphIsConnectedWithIsolatedVertex();
+
+    printTestHeader("testGraphIsConnectedAfterAddingBridge");
+    testGraphIsConnectedAfterAddingBridge();
+
+    printTestHeader("testGraphIsConnectedAfterRemovingBridge");
+    testGraphIsConnectedAfterRemovingBridge();
+
+    printSectionHeader("PRINT METHOD TESTS");
+
+    printTestHeader("testGraphPrintEmpty");
+    testGraphPrintEmpty();
+
+    printTestHeader("testGraphPrintPopulated");
+    testGraphPrintPopulated();
+}
