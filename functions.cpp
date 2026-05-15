@@ -1039,3 +1039,35 @@ void testGraphRejectDuplicateEdge() {
 
     printTestResult("testGraphRejectDuplicateEdge", passed);
 }
+
+void testGraphRejectSelfEdge() {
+    /*************************************************
+    * Tests that self-edges are rejected.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note The project design does not allow a vertex to edge itself.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+
+    if (graph.addEdge(1, 1)) {
+        passed = false;
+        printFailureDetail("Expected addEdge to reject self-edge.");
+    }
+
+    if (graph.hasEdge(1, 1)) {
+        passed = false;
+        printFailureDetail("Expected hasEdge to return false for self-edge.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after rejected self-edge.");
+    }
+
+    printTestResult("testGraphRejectSelfEdge", passed);
+}
