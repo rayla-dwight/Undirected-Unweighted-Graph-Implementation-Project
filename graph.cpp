@@ -479,3 +479,25 @@ void Graph::depthFirstTraversalHelper(int startId, vector<int>& verticesVisited)
 /***********************
 Private Setters/Mutators
 ***********************/
+void Graph::removeNeighbor(int id1, int id2) {
+    /* *************************************************************************
+    * This function removes id2 from id1's neighbor list
+    *
+    * @param (int) id1 : the id of the vertex whose neighbor list will be modified
+    * @param (int) id2 : the id of the neighbor to be removed
+    * @return na : na
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+    bool removed = false;
+    int vertexIndex =  findVertex(id1);
+
+    if (vertexIndex >=0) {
+        for (int i = 0; i < vertices[vertexIndex].neighbors.size(); i++) {
+            if (vertices[vertexIndex].neighbors[i] == id2) {
+                vertices[vertexIndex].neighbors.erase(vertices[vertexIndex].neighbors.begin() + i);
+                removed = true;
+            }
+        }
+    }
+}
