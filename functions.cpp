@@ -1307,3 +1307,76 @@ void testGraphRemoveSelfEdge() {
 
     printTestResult("testGraphRemoveSelfEdge", passed);
 }
+
+void testGraphEdgeCountAccuracy() {
+    /*************************************************
+    * Tests that edge count remains accurate across operations.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Covers valid adds, invalid adds, removals, failed removals,
+    *       vertex removal, and clear.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected initial edge count to be 0.");
+    }
+
+    graph.addEdge(1, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(3, 4);
+
+    if (graph.getEdgeCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 3 after three valid edges.");
+    }
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 2);
+    graph.addEdge(1, 999);
+
+    if (graph.getEdgeCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 3 after invalid edge attempts.");
+    }
+
+    graph.removeEdge(1, 3);
+
+    if (graph.getEdgeCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 2 after removing one edge.");
+    }
+
+    graph.removeEdge(1, 3);
+    graph.removeEdge(2, 4);
+
+    if (graph.getEdgeCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 2 after failed removals.");
+    }
+
+    graph.removeVertex(3);
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 1 after removing vertex 3 and its incident edge.");
+    }
+
+    graph.clear();
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 0 after clear.");
+    }
+
+    printTestResult("testGraphEdgeCountAccuracy", passed);
+}
