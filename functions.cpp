@@ -120,3 +120,23 @@ bool vectorsMatch(const std::vector<int>& actual, const std::vector<int>& expect
     return match;
 }
 
+bool vectorContains(const std::vector<int>& values, int target) {
+    /*************************************************
+    * Determines whether a vector contains a target integer.
+    *
+    * @param (vector<int> values : vector to search
+    * @param (int) target : integer value to find
+    * @return (bool) found : true if target exists in the vector
+    * @exception na : na
+    * @note Used by oracle helpers and randomized tests.
+    *************************************************/
+    bool found = false;
+
+    for (int i = 0; i < static_cast<int>(values.size()) && !found; i++) {
+        if (values[i] == target) {
+            found = true;
+        }
+    }
+
+    return found;
+}
