@@ -21,6 +21,7 @@ Graph::Graph() {
     ready for use. No further set-up needed.
     ****************************************************************/
 
+    edgeCount = 0;
 }
 
 Graph::~Graph() {
