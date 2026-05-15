@@ -760,3 +760,42 @@ void testGraphRemoveExistingVertex() {
 
     printTestResult("testGraphRemoveExistingVertex", passed);
 }
+
+void testGraphRemoveMissingVertex() {
+    /*************************************************
+    * Tests removing a vertex that does not exist.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures failed removal does not change existing graph state.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+
+    if (graph.removeVertex(999)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to fail for missing vertex.");
+    }
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 2 after failed removal.");
+    }
+
+    if (!graph.getVertexData(1, data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected vertex 1 to remain unchanged after failed removal.");
+    }
+
+    if (!graph.getVertexData(2, data) || data != "two") {
+        passed = false;
+        printFailureDetail("Expected vertex 2 to remain unchanged after failed removal.");
+    }
+
+    printTestResult("testGraphRemoveMissingVertex", passed);
+}
