@@ -2965,3 +2965,177 @@ void testGraphRandomizedMediumStress() {
 
     printTestResult("testGraphRandomizedMediumStress", passed);
 }
+
+void testGraphRandomizedLargeStress() {
+    /*************************************************
+    * Performs large randomized stress testing on the Graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Stresses edge count, vertex removal cleanup, and defensive checks.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    std::vector<int> oracleIds;
+    std::vector<std::string> oracleData;
+    std::vector<std::vector<int>> oracleNeighbors;
+
+    constexpr int OPERATIONS = 3000;
+    int oracleEdgeCount = 0;
+    int operation = 0;
+    int id1 = 0;
+    int id2 = 0;
+    int index1 = -1;
+    int index2 = -1;
+    bool expectedResult = false;
+    bool actualResult = false;
+    std::string value;
+    std::string actualData;
+
+    std::mt19937 rng(static_cast<unsigned int>(std::time(nullptr)) + 2);
+    std::uniform_int_distribution<int> opDist(0, 6);
+    std::uniform_int_distribution<int> idDist(1, 250);
+
+    for (int i = 0; i < OPERATIONS && passed; i++) {
+        operation = opDist(rng);
+        id1 = idDist(rng);
+        id2 = idDist(rng);
+        value = "value_" + std::to_string(id1);
+
+        index1 = findOracleVertex(oracleIds, id1);
+        index2 = findOracleVertex(oracleIds, id2);
+
+        if (operation == 0) {
+            actualResult = graph.addVertex(id1, value);
+            expectedResult = (index1 < 0 && !value.empty());
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("addVertex result did not match oracle expectation.");
+            }
+
+            if (passed && expectedResult) {
+                oracleIds.push_back(id1);
+                oracleData.push_back(value);
+                oracleNeighbors.push_back(std::vector<int>());
+            }
+        }
+        else if (operation == 1) {
+            actualResult = graph.removeVertex(id1);
+            expectedResult = (index1 >= 0);
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("removeVertex result did not match oracle expectation.");
+            }
+
+            if (passed && expectedResult) {
+                oracleEdgeCount -= static_cast<int>(oracleNeighbors[index1].size());
+
+                for (int j = 0; j < static_cast<int>(oracleNeighbors[index1].size()); j++) {
+                    index2 = findOracleVertex(oracleIds, oracleNeighbors[index1][j]);
+
+                    if (index2 >= 0) {
+                        oracleRemoveNeighbor(oracleNeighbors[index2], id1);
+                    }
+                }
+
+                oracleIds.erase(oracleIds.begin() + index1);
+                oracleData.erase(oracleData.begin() + index1);
+                oracleNeighbors.erase(oracleNeighbors.begin() + index1);
+            }
+        }
+        else if (operation == 2) {
+            actualResult = graph.addEdge(id1, id2);
+            expectedResult = (id1 != id2 &&
+                              index1 >= 0 &&
+                              index2 >= 0 &&
+                              !oracleHasEdge(oracleIds, oracleNeighbors, id1, id2));
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("addEdge result did not match oracle expectation.");
+            }
+
+            if (passed && expectedResult) {
+                oracleAddNeighbor(oracleNeighbors[index1], id2);
+                oracleAddNeighbor(oracleNeighbors[index2], id1);
+                oracleEdgeCount++;
+            }
+        }
+        else if (operation == 3) {
+            actualResult = graph.removeEdge(id1, id2);
+            expectedResult = (id1 != id2 &&
+                              oracleHasEdge(oracleIds, oracleNeighbors, id1, id2));
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("removeEdge result did not match oracle expectation.");
+            }
+
+            if (passed && expectedResult) {
+                oracleRemoveNeighbor(oracleNeighbors[index1], id2);
+                oracleRemoveNeighbor(oracleNeighbors[index2], id1);
+                oracleEdgeCount--;
+            }
+        }
+        else if (operation == 4) {
+            value = "updated_" + std::to_string(id1);
+            actualResult = graph.setVertexData(id1, value);
+            expectedResult = (index1 >= 0 && !value.empty());
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("setVertexData result did not match oracle expectation.");
+            }
+
+            if (passed && expectedResult) {
+                oracleData[index1] = value;
+            }
+        }
+        else if (operation == 5) {
+            actualResult = graph.containsVertex(id1);
+            expectedResult = (index1 >= 0);
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("containsVertex result did not match oracle expectation.");
+            }
+
+            actualData = "";
+            actualResult = graph.getVertexData(id1, actualData);
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("getVertexData result did not match oracle expectation.");
+            }
+
+            if (passed && expectedResult && actualData != oracleData[index1]) {
+                passed = false;
+                printFailureDetail("getVertexData returned data that did not match oracle.");
+            }
+        }
+        else {
+            actualResult = graph.hasEdge(id1, id2);
+            expectedResult = (id1 != id2 &&
+                              oracleHasEdge(oracleIds, oracleNeighbors, id1, id2));
+
+            if (actualResult != expectedResult) {
+                passed = false;
+                printFailureDetail("hasEdge result did not match oracle expectation.");
+            }
+        }
+
+        if (passed) {
+            passed = validateGraphAgainstOracle(graph,
+                                                oracleIds,
+                                                oracleData,
+                                                oracleNeighbors,
+                                                oracleEdgeCount);
+        }
+    }
+
+    printTestResult("testGraphRandomizedLargeStress", passed);
+}
