@@ -173,8 +173,44 @@ vector<int> Graph::breadthFirstTraversal(int startId) const {
     * @exception na : na
     * @note na
     * ************************************************************************/
+    vector<int> breadthOrder;
+    queue<int> verticesToVisit;
+    int currentId;
+    int currentIndex;
+    int neighborId;
+    bool alreadyVisited;
 
-    return vector<int>();
+    if (containsVertex(startId)) {
+        verticesToVisit.push(startId);
+        breadthOrder.push_back(startId);
+
+        while (!verticesToVisit.empty()) {
+            currentId = verticesToVisit.front();
+            verticesToVisit.pop();
+
+            currentIndex = findVertex(currentId);
+
+            if (currentIndex >= 0) {
+                for (int i = 0; i < vertices[currentIndex].neighbors.size(); i++) {
+                    neighborId = vertices[currentIndex].neighbors[i];
+                    alreadyVisited = false;
+
+                    for (int j = 0; j < breadthOrder.size() && !alreadyVisited; j++) {
+                        if (breadthOrder[j] == neighborId) {
+                            alreadyVisited = true;
+                        }
+                    }
+
+                    if (!alreadyVisited) {
+                        verticesToVisit.push(neighborId);
+                        breadthOrder.push_back(neighborId);
+                    }
+                }
+            }
+        }
+    }
+
+    return breadthOrder;
 }
 
 vector<int> Graph::depthFirstTraversal(int startId) const {
