@@ -46,10 +46,11 @@ bool Graph::containsVertex(int id) const {
     * This function determines whether the Graph contains a specific vertex.
     *
     * @param (int) id : the id of the vertex to find
-    * @return (bool) : true if the vertex with the passed id exists
+    * @return (bool) vertexFound : true if the vertex with the passed id exists
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool vertexFound = false;
 
     return false;
 }
@@ -60,12 +61,13 @@ bool Graph::hasEdge(int id1, int id2) const {
     *
     * @param (int) id1 : the id of the first vertex
     * @param (int) id2 : the id of the second vertex
-    * @return (bool) : true if there is an edge between the two vertices
+    * @return (bool) edgeExists : true if there is an edge between the two vertices
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool edgeExists = isNeighbor(id1, id2) && isNeighbor(id2, id1);
 
-    return false;
+    return edgeExists;
 }
 
 bool Graph::getVertexData(int id, string& data) const {
@@ -87,12 +89,13 @@ bool Graph::isEmpty() const {
     * This function determines whether the Graph is empty.
     *
     * @param na : na
-    * @return (bool) : true if the Graph is empty, false otherwise
+    * @return (bool) empty : true if the Graph is empty, false otherwise
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool empty = false;
 
-    return true;
+    return empty;
 }
 
 int Graph::getVertexCount() const {
