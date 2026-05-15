@@ -947,3 +947,52 @@ void testGraphAddSingleEdge() {
 
     printTestResult("testGraphAddSingleEdge", passed);
 }
+
+void testGraphAddMultipleEdges() {
+    /*************************************************
+    * Tests adding multiple valid edges.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies that several undirected edges can coexist.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(2, 4);
+
+    if (!graph.hasEdge(1, 2) || !graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to exist symmetrically.");
+    }
+
+    if (!graph.hasEdge(1, 3) || !graph.hasEdge(3, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-3 to exist symmetrically.");
+    }
+
+    if (!graph.hasEdge(2, 4) || !graph.hasEdge(4, 2)) {
+        passed = false;
+        printFailureDetail("Expected edge 2-4 to exist symmetrically.");
+    }
+
+    if (graph.hasEdge(3, 4)) {
+        passed = false;
+        printFailureDetail("Expected edge 3-4 to not exist.");
+    }
+
+    if (graph.getEdgeCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 3 after adding three edges.");
+    }
+
+    printTestResult("testGraphAddMultipleEdges", passed);
+}
