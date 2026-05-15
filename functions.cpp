@@ -1496,3 +1496,67 @@ void testGraphRemoveCenterVertexFromStar() {
 
     printTestResult("testGraphRemoveCenterVertexFromStar", passed);
 }
+
+void testGraphRemoveVertexFromChain() {
+    /*************************************************
+    * Tests removing a vertex from the middle of a chain.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures incident edges are removed while unrelated chain edges remain.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 3);
+    graph.addEdge(3, 4);
+
+    if (!graph.removeVertex(2)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for middle chain vertex.");
+    }
+
+    if (graph.containsVertex(2)) {
+        passed = false;
+        printFailureDetail("Expected vertex 2 to be removed.");
+    }
+
+    if (graph.hasEdge(1, 2) || graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to be removed.");
+    }
+
+    if (graph.hasEdge(2, 3) || graph.hasEdge(3, 2)) {
+        passed = false;
+        printFailureDetail("Expected edge 2-3 to be removed.");
+    }
+
+    if (!graph.hasEdge(3, 4) || !graph.hasEdge(4, 3)) {
+        passed = false;
+        printFailureDetail("Expected unrelated edge 3-4 to remain.");
+    }
+
+    if (!graph.containsVertex(1) || !graph.containsVertex(3) || !graph.containsVertex(4)) {
+        passed = false;
+        printFailureDetail("Expected vertices 1, 3, and 4 to remain.");
+    }
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 3 after removing one chain vertex.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 1 after removing vertex 2 from chain.");
+    }
+
+    printTestResult("testGraphRemoveVertexFromChain", passed);
+}
