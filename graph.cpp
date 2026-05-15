@@ -339,6 +339,27 @@ bool Graph::removeEdge(int id1, int id2) {
     return success;
 }
 
+bool Graph::setVertexData(int id, string data) {
+    /* *************************************************************************
+    * This function modifies the data attribute of a specified vertex.
+    *
+    * @param (int) id : the id of the vertex to modify
+    * @param (string) data : the data to be assigned to the vertex
+    * @return (bool) success : true if the vertex data was modified successfully
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+    bool success = false;
+    int vertexIndex = findVertex(id);
+
+    if (vertexIndex >=0 && !data.empty()) {
+        vertices[vertexIndex].vertex.data = data;
+        success = true;
+    }
+
+    return success;
+}
+
 
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
