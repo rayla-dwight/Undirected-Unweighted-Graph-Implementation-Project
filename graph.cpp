@@ -138,7 +138,7 @@ int Graph::getEdgeCount() const {
     * @note na
     * ************************************************************************/
 
-    return 0;
+    return edgeCount;
 }
 
 bool Graph::isConnected() const {
@@ -150,8 +150,18 @@ bool Graph::isConnected() const {
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool connected = true;
+    vector<int> verticesVisited;
 
-    return true;
+    if (!isEmpty()) {
+        verticesVisited = breadthFirstTraversal(vertices[0].vertex.id);
+
+        if (verticesVisited.size() != vertices.size()) {
+            connected = false;
+        }
+    }
+
+    return connected;
 }
 
 vector<int> Graph::breadthFirstTraversal(int startId) const {
