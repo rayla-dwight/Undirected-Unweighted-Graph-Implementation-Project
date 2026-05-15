@@ -407,3 +407,51 @@ void testGraphClearOnEmptyGraph() {
 
     printTestResult("testGraphClearOnEmptyGraph", passed);
 }
+
+// Vertex operation tests
+void testGraphAddSingleVertex() {
+    /*************************************************
+    * Tests adding a single vertex to the Graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies addVertex, containsVertex, getVertexData,
+    *       vertex count, edge count, and empty state.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    if (!graph.addVertex(1, "one")) {
+        passed = false;
+        printFailureDetail("Expected addVertex to succeed for unique id and non-empty data.");
+    }
+
+    if (!graph.containsVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected graph to contain vertex 1 after addVertex.");
+    }
+
+    if (!graph.getVertexData(1, data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected getVertexData to retrieve data for vertex 1.");
+    }
+
+    if (graph.getVertexCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 1 after one addVertex.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after adding isolated vertex.");
+    }
+
+    if (graph.isEmpty()) {
+        passed = false;
+        printFailureDetail("Expected graph to not be empty after adding one vertex.");
+    }
+
+    printTestResult("testGraphAddSingleVertex", passed);
+}
