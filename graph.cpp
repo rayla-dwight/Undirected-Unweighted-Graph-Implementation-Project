@@ -315,6 +315,30 @@ bool Graph::removeVertex(int id) {
     return success;
 }
 
+bool Graph::removeEdge(int id1, int id2) {
+    /* *************************************************************************
+    * This function removes the edge between two specified vertices.
+    *
+    * @param (int) id1 : the id of the first vertex
+    * @param (int) id2 : the id of the second vertex
+    * @return (bool) success : true if the edge was successfully removed
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+    bool success = false;
+
+    if (id1 != id2 && hasEdge(id1, id2)) {
+        removeNeighbor(id1, id2);
+        removeNeighbor(id2, id1);
+
+        edgeCount--;
+
+        success = true;
+    }
+
+    return success;
+}
+
 
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
