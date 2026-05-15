@@ -120,9 +120,9 @@ void testGraphPrintPopulated();
 // Deterministic test runner
 void runGraphDeterministicTests();
 
-/****************************
+/******************************
 Graph randomized test functions
-****************************/
+******************************/
 void testGraphRandomizedSmallStress();
 void testGraphRandomizedMediumStress();
 void testGraphRandomizedLargeStress();
