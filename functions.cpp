@@ -505,3 +505,39 @@ void testGraphAddMultipleVertices() {
 
     printTestResult("testGraphAddMultipleVertices", passed);
 }
+
+void testGraphRejectDuplicateVertex() {
+    /*************************************************
+    * Tests that duplicate vertex ids are rejected.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures duplicate addVertex returns false and does not overwrite data.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    if (!graph.addVertex(1, "original")) {
+        passed = false;
+        printFailureDetail("Expected first addVertex to succeed.");
+    }
+
+    if (graph.addVertex(1, "duplicate")) {
+        passed = false;
+        printFailureDetail("Expected duplicate addVertex to fail.");
+    }
+
+    if (graph.getVertexCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 1 after duplicate add attempt.");
+    }
+
+    if (!graph.getVertexData(1, data) || data != "original") {
+        passed = false;
+        printFailureDetail("Expected original vertex data to remain unchanged after duplicate add attempt.");
+    }
+
+    printTestResult("testGraphRejectDuplicateVertex", passed);
+}
