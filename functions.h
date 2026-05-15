@@ -131,9 +131,9 @@ void testGraphRandomizedClearAndRebuildStress();
 // Randomized test runner
 void runGraphRandomizedTests();
 
-/****************
+/***************
 Full test runner
-****************/
+***************/
 void runAllTests();
 
 #endif // GRAPH_TEST_FUNCTIONS_H

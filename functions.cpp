@@ -3289,7 +3289,7 @@ void testGraphRandomizedClearAndRebuildStress() {
     printTestResult("testGraphRandomizedClearAndRebuildStress", passed);
 }
 
-
+// Randomized test runner
 void runGraphRandomizedTests() {
     /*************************************************
     * Runs all randomized Graph tests.
@@ -3312,4 +3312,24 @@ void runGraphRandomizedTests() {
 
     printTestHeader("testGraphRandomizedClearAndRebuildStress");
     testGraphRandomizedClearAndRebuildStress();
+}
+
+/***************
+Full test runner
+***************/
+void runAllTests() {
+    /*************************************************
+    * Runs the full test suite for the assignment.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Executes deterministic and randomized Graph tests in sequence.
+    *************************************************/
+    printSectionHeader("BEGINNING FULL GRAPH TEST SUITE");
+
+    runGraphDeterministicTests();
+    runGraphRandomizedTests();
+
+    printSectionHeader("END OF GRAPH TEST SUITE");
 }
