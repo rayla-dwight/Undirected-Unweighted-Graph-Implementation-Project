@@ -1185,3 +1185,50 @@ void testGraphRejectEdgeWithBothVerticesMissing() {
 
     printTestResult("testGraphRejectEdgeWithBothVerticesMissing", passed);
 }
+
+void testGraphRemoveExistingEdge() {
+    /*************************************************
+    * Tests removing an existing edge.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies both directions of the undirected edge are removed.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 3);
+
+    if (!graph.removeEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected removeEdge to succeed for existing edge.");
+    }
+
+    if (graph.hasEdge(1, 2) || graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to be removed in both directions.");
+    }
+
+    if (!graph.hasEdge(2, 3)) {
+        passed = false;
+        printFailureDetail("Expected unrelated edge 2-3 to remain.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 1 after removing one of two edges.");
+    }
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 3 after removing edge.");
+    }
+
+    printTestResult("testGraphRemoveExistingEdge", passed);
+}
