@@ -1890,3 +1890,34 @@ void testGraphBreadthFirstTraversalDisconnectedGraph() {
 
     printTestResult("testGraphBreadthFirstTraversalDisconnectedGraph", passed);
 }
+
+// Depth First Traversal
+void testGraphDepthFirstTraversalOnEmptyGraph() {
+    /*************************************************
+    * Tests DFS traversal on an empty graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Expects an empty traversal result.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::vector<int> actual;
+    std::vector<int> expected;
+
+    actual = graph.depthFirstTraversal(1);
+
+    if (!vectorsMatch(actual, expected)) {
+        passed = false;
+        printFailureDetail("Expected DFS on empty graph to return empty vector.");
+        std::cout << "Expected: ";
+        printVector(expected);
+        std::cout << std::endl;
+        std::cout << "Actual:   ";
+        printVector(actual);
+        std::cout << std::endl;
+    }
+
+    printTestResult("testGraphDepthFirstTraversalOnEmptyGraph", passed);
+}
