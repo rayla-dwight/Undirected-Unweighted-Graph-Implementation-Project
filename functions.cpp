@@ -2393,3 +2393,46 @@ void testGraphPrintEmpty() {
 
     printTestResult("testGraphPrintEmpty", passed);
 }
+
+void testGraphPrintPopulated() {
+    /*************************************************
+    * Tests printGraph on a populated graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note This is a visual verification test. PASS means printGraph ran
+    *       without modifying the graph.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(2, 4);
+
+    std::cout << "Populated graph print output:" << std::endl;
+    graph.printGraph();
+
+    if (graph.getVertexCount() != 4) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 4 after printGraph.");
+    }
+
+    if (graph.getEdgeCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 3 after printGraph.");
+    }
+
+    if (!graph.hasEdge(1, 2) || !graph.hasEdge(1, 3) || !graph.hasEdge(2, 4)) {
+        passed = false;
+        printFailureDetail("Expected all edges to remain after printGraph.");
+    }
+
+    printTestResult("testGraphPrintPopulated", passed);
+}
