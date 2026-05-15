@@ -571,3 +571,31 @@ void testGraphRejectEmptyVertexData() {
 
     printTestResult("testGraphRejectEmptyVertexData", passed);
 }
+
+void testGraphGetExistingVertexData() {
+    /*************************************************
+    * Tests retrieving data from an existing vertex.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures getVertexData returns true and correct data.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    graph.addVertex(42, "answer");
+
+    if (!graph.getVertexData(42, data)) {
+        passed = false;
+        printFailureDetail("Expected getVertexData to succeed for existing vertex.");
+    }
+
+    if (data != "answer") {
+        passed = false;
+        printFailureDetail("Expected retrieved data to be \"answer\".");
+    }
+
+    printTestResult("testGraphGetExistingVertexData", passed);
+}
