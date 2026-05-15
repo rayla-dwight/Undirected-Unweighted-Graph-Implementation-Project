@@ -40,11 +40,11 @@ public:
     /***************
     Setters/Mutators
     ***************/
-    bool addVertex(int, string);
+    bool addVertex(int, const string&);
     bool addEdge(int, int);
     bool removeVertex(int);
     bool removeEdge(int, int);
-    bool setVertexData(int, string);
+    bool setVertexData(int, const string&);
     void clear();
 
     /************

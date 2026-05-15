@@ -229,12 +229,12 @@ vector<int> Graph::depthFirstTraversal(int startId) const {
 /***************
 Setters/Mutators
 ***************/
-bool Graph::addVertex(int id, string data) {
+bool Graph::addVertex(int id, const string& data) {
     /* *************************************************************************
     * This function adds a new vertex to the graph.
     *
     * @param (int) id : the id of the vertex to add
-    * @param (string) data : the data of the vertex to add
+    * @param (string&) data : a reference to the data string of the vertex to add
     * @return (bool) success : true if the vertex is added successfully
     * @exception na : na
     * @note na
@@ -334,12 +334,12 @@ bool Graph::removeEdge(int id1, int id2) {
     return success;
 }
 
-bool Graph::setVertexData(int id, string data) {
+bool Graph::setVertexData(int id, const string& data) {
     /* *************************************************************************
     * This function modifies the data attribute of a specified vertex.
     *
     * @param (int) id : the id of the vertex to modify
-    * @param (string) data : the data to be assigned to the vertex
+    * @param (string&) data : a reference to the data string to be assigned to the vertex
     * @return (bool) success : true if the vertex data was modified successfully
     * @exception na : na
     * @note na
