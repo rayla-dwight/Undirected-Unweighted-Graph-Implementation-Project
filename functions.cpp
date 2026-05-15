@@ -844,3 +844,61 @@ void testGraphRemoveIsolatedVertex() {
 
     printTestResult("testGraphRemoveIsolatedVertex", passed);
 }
+
+void testGraphVertexCountAccuracy() {
+    /*************************************************
+    * Tests that vertex count remains accurate across operations.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Covers successful adds, failed adds, removals, failed removals, and clear.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected initial vertex count to be 0.");
+    }
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 3 after three valid adds.");
+    }
+
+    graph.addVertex(1, "duplicate");
+    graph.addVertex(4, "");
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 3 after invalid adds.");
+    }
+
+    graph.removeVertex(2);
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 2 after removing one vertex.");
+    }
+
+    graph.removeVertex(999);
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 2 after failed removal.");
+    }
+
+    graph.clear();
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 0 after clear.");
+    }
+
+    printTestResult("testGraphVertexCountAccuracy", passed);
+}
