@@ -688,3 +688,31 @@ void testGraphSetMissingVertexData() {
 
     printTestResult("testGraphSetMissingVertexData", passed);
 }
+
+void testGraphRejectSetEmptyVertexData() {
+    /*************************************************
+    * Tests that setVertexData rejects empty string data.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures existing data remains unchanged after invalid update.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    graph.addVertex(1, "one");
+
+    if (graph.setVertexData(1, "")) {
+        passed = false;
+        printFailureDetail("Expected setVertexData to reject empty data string.");
+    }
+
+    if (!graph.getVertexData(1, data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected original data to remain after rejected empty update.");
+    }
+
+    printTestResult("testGraphRejectSetEmptyVertexData", passed);
+}
