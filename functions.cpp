@@ -716,3 +716,47 @@ void testGraphRejectSetEmptyVertexData() {
 
     printTestResult("testGraphRejectSetEmptyVertexData", passed);
 }
+
+void testGraphRemoveExistingVertex() {
+    /*************************************************
+    * Tests removing an existing vertex from the Graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies removed vertex is absent and count decreases.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+
+    if (!graph.removeVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for existing vertex.");
+    }
+
+    if (graph.containsVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected removed vertex 1 to be absent.");
+    }
+
+    if (graph.getVertexData(1, data)) {
+        passed = false;
+        printFailureDetail("Expected getVertexData to fail for removed vertex.");
+    }
+
+    if (!graph.containsVertex(2)) {
+        passed = false;
+        printFailureDetail("Expected vertex 2 to remain after removing vertex 1.");
+    }
+
+    if (graph.getVertexCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 1 after removing one of two vertices.");
+    }
+
+    printTestResult("testGraphRemoveExistingVertex", passed);
+}
