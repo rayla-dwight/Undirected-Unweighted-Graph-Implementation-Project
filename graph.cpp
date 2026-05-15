@@ -80,12 +80,20 @@ bool Graph::getVertexData(int id, string& data) const {
     *
     * @param (int) id : the id of the vertex to locate
     * @param (string&) data : a reference variable used to store the vertex data
-    * @return (bool) : true if such a vertex exists and the data is passed successfully
+    * @return (bool) vertexDataExists : true if such a vertex exists and the data
+    *                                   is passed successfully
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool vertexDataExists = false;
+    int vertexIndex = findVertex(id);
 
-    return false;
+    if (vertexIndex >= 0) {
+        data = vertices[vertexIndex].vertex.data;
+        vertexDataExists = true;
+    }
+
+    return vertexDataExists;
 }
 
 bool Graph::isEmpty() const {
