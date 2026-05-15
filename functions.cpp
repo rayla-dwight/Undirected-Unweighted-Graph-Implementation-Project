@@ -1993,3 +1993,50 @@ void testGraphDepthFirstTraversalSingleVertex() {
 
     printTestResult("testGraphDepthFirstTraversalSingleVertex", passed);
 }
+
+void testGraphDepthFirstTraversalConnectedGraph() {
+    /*************************************************
+    * Tests DFS traversal on a connected graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Uses fixed insertion order so expected recursive DFS order is predictable.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::vector<int> actual;
+    std::vector<int> expected;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+    graph.addVertex(5, "five");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(2, 4);
+    graph.addEdge(2, 5);
+
+    expected.push_back(1);
+    expected.push_back(2);
+    expected.push_back(4);
+    expected.push_back(5);
+    expected.push_back(3);
+
+    actual = graph.depthFirstTraversal(1);
+
+    if (!vectorsMatch(actual, expected)) {
+        passed = false;
+        printFailureDetail("Expected DFS traversal order did not match actual order.");
+        std::cout << "Expected: ";
+        printVector(expected);
+        std::cout << std::endl;
+        std::cout << "Actual:   ";
+        printVector(actual);
+        std::cout << std::endl;
+    }
+
+    printTestResult("testGraphDepthFirstTraversalConnectedGraph", passed);
+}
