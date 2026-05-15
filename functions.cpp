@@ -208,3 +208,23 @@ void oracleAddNeighbor(std::vector<int>& neighbors, int id) {
         neighbors.push_back(id);
     }
 }
+
+void oracleRemoveNeighbor(std::vector<int>& neighbors, int id) {
+    /*************************************************
+    * Removes an id from an oracle neighbor list.
+    *
+    * @param (vector<int>) neighbors : neighbor vector to modify
+    * @param (int) id : id to remove
+    * @return na : na
+    * @exception na : na
+    * @note Stops after removing the first matching value.
+    *************************************************/
+    bool removed = false;
+
+    for (int i = 0; i < static_cast<int>(neighbors.size()) && !removed; i++) {
+        if (neighbors[i] == id) {
+            neighbors.erase(neighbors.begin() + i);
+            removed = true;
+        }
+    }
+}
