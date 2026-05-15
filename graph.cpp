@@ -360,6 +360,22 @@ bool Graph::setVertexData(int id, string data) {
     return success;
 }
 
+void Graph::clear() {
+    /* *************************************************************************
+    * This function clears all edges and vertices from the graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+    vertices.clear();
+    edgeCount = 0;
+}
+
+/************
+Print Methods
+************/
 
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
