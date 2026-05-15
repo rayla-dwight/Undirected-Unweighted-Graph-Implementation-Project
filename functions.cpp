@@ -2107,3 +2107,35 @@ void testGraphIsConnectedEmptyGraph() {
 
     printTestResult("testGraphIsConnectedEmptyGraph", passed);
 }
+
+void testGraphIsConnectedSingleVertex() {
+    /*************************************************
+    * Tests isConnected on a graph with one vertex.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note A single vertex graph is connected.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected single vertex graph to be connected.");
+    }
+
+    if (graph.getVertexCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 1 after isConnected.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after isConnected.");
+    }
+
+    printTestResult("testGraphIsConnectedSingleVertex", passed);
+}
