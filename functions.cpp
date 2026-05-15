@@ -69,3 +69,25 @@ void printFailureDetail(const std::string& detail) {
     *************************************************/
     std::cout << "       " << detail << std::endl;
 }
+
+void printVector(const std::vector<int>& values) {
+    /*************************************************
+    * Prints the contents of an integer vector.
+    *
+    * @param values : vector of integers to print
+    * @return na : na
+    * @exception na : na
+    * @note Used for reporting traversal order during tests.
+    *************************************************/
+    std::cout << "{ ";
+
+    for (int i = 0; i < static_cast<int>(values.size()); i++) {
+        std::cout << values[i];
+
+        if (i < static_cast<int>(values.size()) - 1) {
+            std::cout << ", ";
+        }
+    }
+
+    std::cout << " }";
+}
