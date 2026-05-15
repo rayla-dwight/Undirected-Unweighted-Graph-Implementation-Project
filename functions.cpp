@@ -1960,3 +1960,36 @@ void testGraphDepthFirstTraversalMissingStart() {
 
     printTestResult("testGraphDepthFirstTraversalMissingStart", passed);
 }
+
+void testGraphDepthFirstTraversalSingleVertex() {
+    /*************************************************
+    * Tests DFS traversal on a graph with one vertex.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Expects traversal to contain only the start vertex.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::vector<int> actual;
+    std::vector<int> expected;
+
+    graph.addVertex(1, "one");
+
+    expected.push_back(1);
+    actual = graph.depthFirstTraversal(1);
+
+    if (!vectorsMatch(actual, expected)) {
+        passed = false;
+        printFailureDetail("Expected DFS on single vertex graph to visit only vertex 1.");
+        std::cout << "Expected: ";
+        printVector(expected);
+        std::cout << std::endl;
+        std::cout << "Actual:   ";
+        printVector(actual);
+        std::cout << std::endl;
+    }
+
+    printTestResult("testGraphDepthFirstTraversalSingleVertex", passed);
+}
