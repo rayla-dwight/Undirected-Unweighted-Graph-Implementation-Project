@@ -90,12 +90,14 @@ void testGraphRemoveVertexFromCycle();
 void testGraphRemoveVertexMaintainsOtherEdges();
 
 // Traversal tests
+// Breadth First Traversal
 void testGraphBreadthFirstTraversalOnEmptyGraph();
 void testGraphBreadthFirstTraversalMissingStart();
 void testGraphBreadthFirstTraversalSingleVertex();
 void testGraphBreadthFirstTraversalConnectedGraph();
 void testGraphBreadthFirstTraversalDisconnectedGraph();
 
+// Depth First Traversal
 void testGraphDepthFirstTraversalOnEmptyGraph();
 void testGraphDepthFirstTraversalMissingStart();
 void testGraphDepthFirstTraversalSingleVertex();
