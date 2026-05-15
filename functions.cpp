@@ -599,3 +599,26 @@ void testGraphGetExistingVertexData() {
 
     printTestResult("testGraphGetExistingVertexData", passed);
 }
+
+void testGraphGetMissingVertexData() {
+    /*************************************************
+    * Tests retrieving data from a missing vertex.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures getVertexData returns false for missing ids.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data = "unchanged";
+
+    graph.addVertex(1, "one");
+
+    if (graph.getVertexData(999, data)) {
+        passed = false;
+        printFailureDetail("Expected getVertexData to fail for missing vertex.");
+    }
+
+    printTestResult("testGraphGetMissingVertexData", passed);
+}
