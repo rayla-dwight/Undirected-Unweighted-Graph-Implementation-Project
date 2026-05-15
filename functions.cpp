@@ -996,3 +996,46 @@ void testGraphAddMultipleEdges() {
 
     printTestResult("testGraphAddMultipleEdges", passed);
 }
+
+void testGraphRejectDuplicateEdge() {
+    /*************************************************
+    * Tests that duplicate edges are rejected.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures duplicate addEdge does not increase edge count.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+
+    if (!graph.addEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected first addEdge to succeed.");
+    }
+
+    if (graph.addEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected duplicate addEdge(1, 2) to fail.");
+    }
+
+    if (graph.addEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected duplicate addEdge(2, 1) to fail for undirected graph.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 1 after duplicate edge attempts.");
+    }
+
+    if (!graph.hasEdge(1, 2) || !graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected original edge to remain after duplicate attempts.");
+    }
+
+    printTestResult("testGraphRejectDuplicateEdge", passed);
+}
