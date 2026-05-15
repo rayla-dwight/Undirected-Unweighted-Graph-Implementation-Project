@@ -1438,3 +1438,61 @@ void testGraphRemoveVertexRemovesIncidentEdges() {
 
     printTestResult("testGraphRemoveVertexRemovesIncidentEdges", passed);
 }
+
+void testGraphRemoveCenterVertexFromStar() {
+    /*************************************************
+    * Tests removing the center vertex from a star graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies all leaf vertices remain and all incident edges are removed.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "center");
+    graph.addVertex(2, "leaf two");
+    graph.addVertex(3, "leaf three");
+    graph.addVertex(4, "leaf four");
+    graph.addVertex(5, "leaf five");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(1, 3);
+    graph.addEdge(1, 4);
+    graph.addEdge(1, 5);
+
+    if (!graph.removeVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for star center.");
+    }
+
+    if (graph.containsVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected center vertex to be removed.");
+    }
+
+    if (!graph.containsVertex(2) || !graph.containsVertex(3) ||
+        !graph.containsVertex(4) || !graph.containsVertex(5)) {
+        passed = false;
+        printFailureDetail("Expected all leaf vertices to remain after center removal.");
+        }
+
+    if (graph.hasEdge(2, 1) || graph.hasEdge(3, 1) ||
+        graph.hasEdge(4, 1) || graph.hasEdge(5, 1)) {
+        passed = false;
+        printFailureDetail("Expected no leaf to retain an edge to removed center.");
+        }
+
+    if (graph.getVertexCount() != 4) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 4 after removing center from five vertices.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 0 after removing star center.");
+    }
+
+    printTestResult("testGraphRemoveCenterVertexFromStar", passed);
+}
