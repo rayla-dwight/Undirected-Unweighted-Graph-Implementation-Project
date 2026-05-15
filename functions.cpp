@@ -193,3 +193,18 @@ bool oracleHasEdge(const std::vector<int>& oracleIds,
 
     return edgeExists;
 }
+
+void oracleAddNeighbor(std::vector<int>& neighbors, int id) {
+    /*************************************************
+    * Adds an id to an oracle neighbor list if not already present.
+    *
+    * @param (vector<int>) neighbors : neighbor vector to modify
+    * @param (int) id : id to add
+    * @return na : na
+    * @exception na : na
+    * @note Prevents duplicate neighbor entries in the oracle.
+    *************************************************/
+    if (!vectorContains(neighbors, id)) {
+        neighbors.push_back(id);
+    }
+}
