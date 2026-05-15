@@ -1380,3 +1380,61 @@ void testGraphEdgeCountAccuracy() {
 
     printTestResult("testGraphEdgeCountAccuracy", passed);
 }
+
+// Vertex removal integrity tests
+void testGraphRemoveVertexRemovesIncidentEdges() {
+    /*************************************************
+    * Tests that removing a vertex removes all incident edges.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures no stale edges remain after vertex removal.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(1, 3);
+
+    if (!graph.removeVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for vertex 1.");
+    }
+
+    if (graph.containsVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected vertex 1 to be removed.");
+    }
+
+    if (graph.hasEdge(1, 2) || graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to be removed with vertex 1.");
+    }
+
+    if (graph.hasEdge(1, 3) || graph.hasEdge(3, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-3 to be removed with vertex 1.");
+    }
+
+    if (!graph.containsVertex(2) || !graph.containsVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected vertices 2 and 3 to remain after removing vertex 1.");
+    }
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 2 after removing one of three vertices.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 0 after removing vertex with two incident edges.");
+    }
+
+    printTestResult("testGraphRemoveVertexRemovesIncidentEdges", passed);
+}
