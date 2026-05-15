@@ -262,6 +262,30 @@ bool Graph::addVertex(int id, string data) {
     return success;
 }
 
+bool Graph::addEdge(int id1, int id2) {
+    /* *************************************************************************
+    * This function adds an edge between two vertices.
+    *
+    * @param (int) id1 : the id of the first vertex
+    * @param (int) id2 : the id of the second vertex
+    * @return (bool) success : true if an edge was successfully added
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+    bool success = false;
+    int index1 = findVertex(id1);
+    int index2 = findVertex(id2);
+
+    if (id1 != id2 && index1 >= 0 && index2 >= 0 && !hasEdge(id1, id2)) {
+        vertices[index1].neighbors.push_back(id2);
+        vertices[index2].neighbors.push_back(id1);
+        edgeCount++;
+        success = true;
+    }
+
+    return success;
+}
+
 
 
 bool Graph::isNeighbor(int id1, int id2) const {
