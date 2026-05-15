@@ -91,3 +91,32 @@ void printVector(const std::vector<int>& values) {
 
     std::cout << " }";
 }
+
+/***********************
+General helper functions
+***********************/
+bool vectorsMatch(const std::vector<int>& actual, const std::vector<int>& expected) {
+    /*************************************************
+    * Compares two integer vectors for exact equality.
+    *
+    * @param (vector<int> actual : vector produced by the Graph method
+    * @param (vector<int>) expected : vector expected by the test
+    * @return (bool) match : true if both vectors contain the same values in the same order
+    * @exception na : na
+    * @note Used primarily for BFS and DFS traversal validation.
+    *************************************************/
+    bool match = true;
+
+    if (actual.size() != expected.size()) {
+        match = false;
+    } else {
+        for (int i = 0; i < static_cast<int>(actual.size()) && match; i++) {
+            if (actual[i] != expected[i]) {
+                match = false;
+            }
+        }
+    }
+
+    return match;
+}
+

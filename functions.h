@@ -25,9 +25,9 @@ void printTestResult(const std::string& testName, bool passed);
 void printFailureDetail(const std::string& detail);
 void printVector(const std::vector<int>& values);
 
-/**********************
+/***********************
 General helper functions
-**********************/
+***********************/
 bool vectorsMatch(const std::vector<int>& actual, const std::vector<int>& expected);
 bool vectorContains(const std::vector<int>& values, int target);
 
