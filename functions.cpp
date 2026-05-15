@@ -455,3 +455,53 @@ void testGraphAddSingleVertex() {
 
     printTestResult("testGraphAddSingleVertex", passed);
 }
+
+void testGraphAddMultipleVertices() {
+    /*************************************************
+    * Tests adding multiple vertices to the Graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies multiple unique vertices can be added and retrieved.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 3 after adding three vertices.");
+    }
+
+    if (!graph.containsVertex(1) || !graph.containsVertex(2) || !graph.containsVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected graph to contain vertices 1, 2, and 3.");
+    }
+
+    if (!graph.getVertexData(1, data) || data != "one") {
+        passed = false;
+        printFailureDetail("Expected vertex 1 data to be \"one\".");
+    }
+
+    if (!graph.getVertexData(2, data) || data != "two") {
+        passed = false;
+        printFailureDetail("Expected vertex 2 data to be \"two\".");
+    }
+
+    if (!graph.getVertexData(3, data) || data != "three") {
+        passed = false;
+        printFailureDetail("Expected vertex 3 data to be \"three\".");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 0 after adding only vertices.");
+    }
+
+    printTestResult("testGraphAddMultipleVertices", passed);
+}
