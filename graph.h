@@ -53,6 +53,7 @@ private:
     Attributes
     *********/
     vector<VertexNode> vertices;
+    int edgeCount;
 
     /****************
     Getters/Accessors
