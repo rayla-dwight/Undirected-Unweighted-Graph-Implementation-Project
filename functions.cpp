@@ -1618,3 +1618,78 @@ void testGraphRemoveVertexFromCycle() {
 
     printTestResult("testGraphRemoveVertexFromCycle", passed);
 }
+
+void testGraphRemoveVertexMaintainsOtherEdges() {
+    /*************************************************
+    * Tests that removing a vertex preserves edges not incident to it.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Purposefully removes a connected vertex from a larger graph.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+    graph.addVertex(5, "five");
+    graph.addVertex(6, "six");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 3);
+    graph.addEdge(3, 4);
+    graph.addEdge(4, 5);
+    graph.addEdge(5, 6);
+    graph.addEdge(1, 6);
+
+    if (!graph.removeVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for vertex 3.");
+    }
+
+    if (graph.containsVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected vertex 3 to be removed.");
+    }
+
+    if (graph.hasEdge(2, 3) || graph.hasEdge(3, 2) ||
+        graph.hasEdge(3, 4) || graph.hasEdge(4, 3)) {
+        passed = false;
+        printFailureDetail("Expected all incident edges for vertex 3 to be removed.");
+    }
+
+    if (!graph.hasEdge(1, 2) || !graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to remain.");
+    }
+
+    if (!graph.hasEdge(4, 5) || !graph.hasEdge(5, 4)) {
+        passed = false;
+        printFailureDetail("Expected edge 4-5 to remain.");
+    }
+
+    if (!graph.hasEdge(5, 6) || !graph.hasEdge(6, 5)) {
+        passed = false;
+        printFailureDetail("Expected edge 5-6 to remain.");
+    }
+
+    if (!graph.hasEdge(1, 6) || !graph.hasEdge(6, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-6 to remain.");
+    }
+
+    if (graph.getVertexCount() != 5) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 5 after removing one of six vertices.");
+    }
+
+    if (graph.getEdgeCount() != 4) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 4 after removing vertex 3 and two incident edges.");
+    }
+
+    printTestResult("testGraphRemoveVertexMaintainsOtherEdges", passed);
+}
