@@ -507,14 +507,13 @@ void Graph::removeNeighbor(int id1, int id2) {
     * @exception na : na
     * @note na
     * ************************************************************************/
-    int vertexIndex =  findVertex(id1);
+    int vertexIndex = findVertex(id1);
 
-    if (vertexIndex >=0) {
-        bool removed = false;
-        for (int i = 0; i < vertices[vertexIndex].neighbors.size() && !removed; i++) {
+    if (vertexIndex >= 0) {
+        for (int i = 0; i < vertices[vertexIndex].neighbors.size(); i++) {
             if (vertices[vertexIndex].neighbors[i] == id2) {
                 vertices[vertexIndex].neighbors.erase(vertices[vertexIndex].neighbors.begin() + i);
-                removed = true;
+                i = vertices[vertexIndex].neighbors.size();
             }
         }
     }
