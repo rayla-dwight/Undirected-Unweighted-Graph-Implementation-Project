@@ -286,21 +286,36 @@ bool Graph::addEdge(int id1, int id2) {
     return success;
 }
 
-
-
-bool Graph::isNeighbor(int id1, int id2) const {
+bool Graph::removeVertex(int id) {
     /* *************************************************************************
-    * This function determines if two specified vertices are neighbors.
+    * This function removes the vertex with the passed id from the graph.
     *
-    * @param (int) id1 : the id of the first vertex
-    * @param (int) id2 : the id of the second vertex
-    * @return (bool) success : true if id2 is listed as a neighbor of id1
+    * @param (int) id : the id of the vertex to remove
+    * @return (bool) success : true if the vertex was successfully removed
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool success = false;
+    int vertexIndex = findVertex(id);
+    int removedEdges = 0;
 
-    return false;
+    if (vertexIndex >=0) {
+        removedEdges = vertices[vertexIndex].neighbors.size();
+
+        for (int i = 0; i <vertices[vertexIndex].neighbors.size(); i++) {
+            removeNeighbor(vertices[vertexIndex].neighbors[i], id);
+        }
+
+        vertices.erase(vertices.begin() + vertexIndex);
+        edgeCount -= removedEdges;
+
+        success = true;
+    }
+
+    return success;
 }
+
+
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
     /* *************************************************************************
