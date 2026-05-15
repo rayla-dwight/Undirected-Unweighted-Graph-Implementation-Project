@@ -1145,3 +1145,43 @@ void testGraphRejectEdgeWithMissingSecondVertex() {
 
     printTestResult("testGraphRejectEdgeWithMissingSecondVertex", passed);
 }
+
+void testGraphRejectEdgeWithBothVerticesMissing() {
+    /*************************************************
+    * Tests adding an edge when both vertices are missing.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures addEdge does not create vertices implicitly.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    if (graph.addEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected addEdge to fail when both vertices are missing.");
+    }
+
+    if (graph.containsVertex(1) || graph.containsVertex(2)) {
+        passed = false;
+        printFailureDetail("Expected addEdge to not create missing vertices.");
+    }
+
+    if (graph.hasEdge(1, 2) || graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected no edge to exist after failed addEdge.");
+    }
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 0 after failed addEdge.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after failed addEdge.");
+    }
+
+    printTestResult("testGraphRejectEdgeWithBothVerticesMissing", passed);
+}
