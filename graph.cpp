@@ -72,7 +72,7 @@ bool Graph::getVertexData(int id, string& data) const {
     * This function returns the data of the specified vertex with the passed id.
     *
     * @param (int) id : the id of the vertex to locate
-    * @param (string&) data : the address of an empty string to pass the vertex data to
+    * @param (string&) data : a reference variable used to store the vertex data
     * @return (bool) : true if such a vertex exists and the data is passed successfully
     * @exception na : na
     * @note na
@@ -133,11 +133,11 @@ bool Graph::isConnected() const {
     return true;
 }
 
-vector<int> breadthFirstTraversal(int startId) const {
+vector<int> Graph::breadthFirstTraversal(int startId) const {
     /* *************************************************************************
     * This function traverses the graph in breadth first fashion.
     *
-    * @param (int) startId : the id of the vector to begin traversal from
+    * @param (int) startId : the id of the vertex to begin traversal from
     * @return (vector<int>) breadthOrder : the vector of vertices in order of access
     * @exception na : na
     * @note na
@@ -146,11 +146,11 @@ vector<int> breadthFirstTraversal(int startId) const {
     return vector<int>();
 }
 
-vector<int> depthFirstTraversal(int startId) const {
+vector<int> Graph::depthFirstTraversal(int startId) const {
     /* *************************************************************************
     * This function traverses the graph in depth first fashion.
     *
-    * @param (int) startID : the id of the vector to start traversal from
+    * @param (int) startId : the id of the vertex to begin traversal from
     * @return (vector<int>) depthOrder : the vector of vertices in order of access
     * @exception na : na
     * @note na
@@ -162,7 +162,85 @@ vector<int> depthFirstTraversal(int startId) const {
 /***************
 Setters/Mutators
 ***************/
+bool Graph::addVertex(int id, string data) {
+    /* *************************************************************************
+    * This function adds a new vertex to the graph.
+    *
+    * @param (int) id : the id of the vertex to add
+    * @param (string) data : the data of the vertex to add
+    * @return (bool) : true if the vertex is added successfully
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
 
+    return false;
+}
+
+bool Graph::addEdge(int id1, int id2) {
+    /* *************************************************************************
+    * This function adds an edge between two vertices
+    *
+    * @param (int) id1 : the id of the first vertex
+    * @param (int) id2 : the id of the second vertex
+    * @return (bool) : true if an edge was successfully added
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+
+    return false;
+}
+
+bool Graph::removeVertex(int id) {
+    /* *************************************************************************
+    * This function removes the vertex with the passed id from the graph.
+    *
+    * @param (int) id : the id of the vertex to remove
+    * @return (bool) : true if the vertex was successfully removed
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+
+    return false;
+}
+
+bool Graph::removeEdge(int id1, int id2) {
+    /* *************************************************************************
+    * This function removes the edge between two specified vertices.
+    *
+    * @param (int) id1 : the id of the first vertex
+    * @param (int) id2 : the id of the second vertex
+    * @return (bool) : true if the edge was successfully removed
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+
+    return false;
+}
+
+bool Graph::setVertexData(int id, string data) {
+    /* *************************************************************************
+    * This function sets/modifies the data attribute of a specified vertex.
+    *
+    * @param (int) id : the id of the vertex to modify
+    * @param (string) data : the data to be assigned to the vertex
+    * @return (bool) : true if the vertex data was modified successfully
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+
+    return false;
+}
+
+void Graph::clear() {
+    /* *************************************************************************
+    * This function clears all edges and vertices from the graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+}
 
 /************
 Print Methods
