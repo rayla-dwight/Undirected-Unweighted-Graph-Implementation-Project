@@ -41,7 +41,7 @@ bool oracleHasEdge(const std::vector<int>& oracleIds,
                    int id2);
 void oracleAddNeighbor(std::vector<int>& neighbors, int id);
 void oracleRemoveNeighbor(std::vector<int>& neighbors, int id);
-bool validateGraphAgainstOracle(Graph& graph,
+bool validateGraphAgainstOracle(const Graph& graph,
                                 const std::vector<int>& oracleIds,
                                 const std::vector<std::string>& oracleData,
                                 const std::vector<std::vector<int>>& oracleNeighbors,
