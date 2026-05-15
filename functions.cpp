@@ -297,3 +297,76 @@ bool validateGraphAgainstOracle(const Graph& graph,
 
     return valid;
 }
+
+/*********************************
+Graph deterministic test functions
+*********************************/
+// Constructor and empty graph tests
+void testGraphStartsEmpty() {
+    /*************************************************
+    * Tests that a newly constructed Graph is empty.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies empty state, vertex count, edge count,
+    *       missing vertex handling, missing edge handling,
+    *       traversal behavior, and connectedness convention.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data = "not cleared";
+    std::vector<int> breadthOrder;
+    std::vector<int> depthOrder;
+
+    if (!graph.isEmpty()) {
+        passed = false;
+        printFailureDetail("Expected new graph to be empty.");
+    }
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected new graph vertex count to be 0.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected new graph edge count to be 0.");
+    }
+
+    if (graph.containsVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected containsVertex to fail on empty graph.");
+    }
+
+    if (graph.hasEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected hasEdge to fail on empty graph.");
+    }
+
+    if (graph.getVertexData(1, data)) {
+        passed = false;
+        printFailureDetail("Expected getVertexData to fail on empty graph.");
+    }
+
+    breadthOrder = graph.breadthFirstTraversal(1);
+
+    if (!breadthOrder.empty()) {
+        passed = false;
+        printFailureDetail("Expected BFS from missing vertex to return empty vector.");
+    }
+
+    depthOrder = graph.depthFirstTraversal(1);
+
+    if (!depthOrder.empty()) {
+        passed = false;
+        printFailureDetail("Expected DFS from missing vertex to return empty vector.");
+    }
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected empty graph to be considered connected by project convention.");
+    }
+
+    printTestResult("testGraphStartsEmpty", passed);
+}

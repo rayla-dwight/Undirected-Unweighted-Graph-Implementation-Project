@@ -47,9 +47,9 @@ bool validateGraphAgainstOracle(Graph& graph,
                                 const std::vector<std::vector<int>>& oracleNeighbors,
                                 int oracleEdgeCount);
 
-/*******************************
+/*********************************
 Graph deterministic test functions
-*******************************/
+*********************************/
 // Constructor and empty graph tests
 void testGraphStartsEmpty();
 void testGraphClearOnEmptyGraph();
