@@ -410,7 +410,19 @@ int Graph::findVertex(int id) const {
     return vertexIndex;
 }
 
+bool Graph::isNeighbor(int id1, int id2) const {
+    /* *************************************************************************
+    * This function determines if two specified vertices are neighbors.
+    *
+    * @param (int) id1 : the id of the first vertex
+    * @param (int) id2 : the id of the second vertex
+    * @return (bool) success : true if id2 is listed as a neighbor of id1
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
 
+    return false;
+}
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
     /* *************************************************************************
