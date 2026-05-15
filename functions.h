@@ -29,7 +29,7 @@ Graph test functions
 ************************/
 
 /****************
-Full test runner
+Test runner
 ****************/
 void runAllTests();
 
