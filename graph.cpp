@@ -376,6 +376,40 @@ void Graph::clear() {
 /************
 Print Methods
 ************/
+void Graph::printGraph() const {
+    /* *************************************************************************
+    * This function prints the graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+}
+
+/************************
+Private Getters/Accessors
+************************/
+int Graph::findVertex(int id) const {
+    /* *************************************************************************
+    * This function finds a specified vertex in the graph.
+    *
+    * @param (int) id : the id of the vertex to find
+    * @return (int) vertexIndex : the id of the vertex if found, otherwise -1
+    * @exception na : na
+    * @note na
+    * ************************************************************************/
+    int vertexIndex = -1;
+
+    for (int i = 0; i < vertices.size() && vertexIndex == -1; i++) {
+        if (vertices[i].vertex.id == id) {
+            vertexIndex = i;
+        }
+    }
+
+    return vertexIndex;
+}
+
 
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
