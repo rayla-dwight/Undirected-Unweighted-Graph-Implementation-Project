@@ -1232,3 +1232,44 @@ void testGraphRemoveExistingEdge() {
 
     printTestResult("testGraphRemoveExistingEdge", passed);
 }
+
+void testGraphRemoveMissingEdge() {
+    /*************************************************
+    * Tests removing an edge that does not exist.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures failed edge removal does not change graph state.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    graph.addEdge(1, 2);
+
+    if (graph.removeEdge(2, 3)) {
+        passed = false;
+        printFailureDetail("Expected removeEdge to fail for missing edge.");
+    }
+
+    if (!graph.hasEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected existing edge 1-2 to remain after failed removal.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 1 after failed removal.");
+    }
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 3 after failed edge removal.");
+    }
+
+    printTestResult("testGraphRemoveMissingEdge", passed);
+}
