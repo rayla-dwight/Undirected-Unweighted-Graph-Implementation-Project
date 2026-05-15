@@ -2086,3 +2086,24 @@ void testGraphDepthFirstTraversalDisconnectedGraph() {
 
     printTestResult("testGraphDepthFirstTraversalDisconnectedGraph", passed);
 }
+
+// Connectedness tests
+void testGraphIsConnectedEmptyGraph() {
+    /*************************************************
+    * Tests isConnected on an empty graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Empty graph is considered connected by project convention.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected empty graph to be considered connected.");
+    }
+
+    printTestResult("testGraphIsConnectedEmptyGraph", passed);
+}
