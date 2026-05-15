@@ -240,109 +240,29 @@ bool Graph::addVertex(int id, string data) {
     *
     * @param (int) id : the id of the vertex to add
     * @param (string) data : the data of the vertex to add
-    * @return (bool) : true if the vertex is added successfully
+    * @return (bool) success : true if the vertex is added successfully
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool success = false;
 
-    return false;
+    if (!containsVertex(id) && !data.empty()) {
+        Vertex newVertex;
+        newVertex.id = id;
+        newVertex.data = data;
+
+        VertexNode newNode;
+        newNode.vertex = newVertex;
+
+        vertices.push_back(newNode);
+
+        success = true;
+    }
+
+    return success;
 }
 
-bool Graph::addEdge(int id1, int id2) {
-    /* *************************************************************************
-    * This function adds an edge between two vertices.
-    *
-    * @param (int) id1 : the id of the first vertex
-    * @param (int) id2 : the id of the second vertex
-    * @return (bool) : true if an edge was successfully added
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
 
-    return false;
-}
-
-bool Graph::removeVertex(int id) {
-    /* *************************************************************************
-    * This function removes the vertex with the passed id from the graph.
-    *
-    * @param (int) id : the id of the vertex to remove
-    * @return (bool) : true if the vertex was successfully removed
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-
-    return false;
-}
-
-bool Graph::removeEdge(int id1, int id2) {
-    /* *************************************************************************
-    * This function removes the edge between two specified vertices.
-    *
-    * @param (int) id1 : the id of the first vertex
-    * @param (int) id2 : the id of the second vertex
-    * @return (bool) : true if the edge was successfully removed
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-
-    return false;
-}
-
-bool Graph::setVertexData(int id, string data) {
-    /* *************************************************************************
-    * This function modifies the data attribute of a specified vertex.
-    *
-    * @param (int) id : the id of the vertex to modify
-    * @param (string) data : the data to be assigned to the vertex
-    * @return (bool) : true if the vertex data was modified successfully
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-
-    return false;
-}
-
-void Graph::clear() {
-    /* *************************************************************************
-    * This function clears all edges and vertices from the graph.
-    *
-    * @param na : na
-    * @return na : na
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-}
-
-/************
-Print Methods
-************/
-void Graph::printGraph() const {
-    /* *************************************************************************
-    * This function prints the graph.
-    *
-    * @param na : na
-    * @return na : na
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-}
-
-/************************
-Private Getters/Accessors
-************************/
-int Graph::findVertex(int id) const {
-    /* *************************************************************************
-    * This function finds a specified vertex in the graph.
-    *
-    * @param (int) id : the id of the vertex to find
-    * @return (int) foundId : the id of the vertex if found, otherwise -1
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-
-    return -1;
-}
 
 bool Graph::isNeighbor(int id1, int id2) const {
     /* *************************************************************************
@@ -350,7 +270,7 @@ bool Graph::isNeighbor(int id1, int id2) const {
     *
     * @param (int) id1 : the id of the first vertex
     * @param (int) id2 : the id of the second vertex
-    * @return (bool) : true if id2 is listed as a neighbor of id1
+    * @return (bool) success : true if id2 is listed as a neighbor of id1
     * @exception na : na
     * @note na
     * ************************************************************************/
