@@ -2139,3 +2139,42 @@ void testGraphIsConnectedSingleVertex() {
 
     printTestResult("testGraphIsConnectedSingleVertex", passed);
 }
+
+void testGraphIsConnectedSimpleConnectedGraph() {
+    /*************************************************
+    * Tests isConnected on a simple connected graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Uses a chain where every vertex is reachable.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 3);
+    graph.addEdge(3, 4);
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected chain graph 1-2-3-4 to be connected.");
+    }
+
+    if (graph.getVertexCount() != 4) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 4 after isConnected.");
+    }
+
+    if (graph.getEdgeCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 3 after isConnected.");
+    }
+
+    printTestResult("testGraphIsConnectedSimpleConnectedGraph", passed);
+}
