@@ -622,3 +622,37 @@ void testGraphGetMissingVertexData() {
 
     printTestResult("testGraphGetMissingVertexData", passed);
 }
+
+void testGraphSetExistingVertexData() {
+    /*************************************************
+    * Tests modifying data for an existing vertex.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures setVertexData updates only the requested vertex.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::string data;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+
+    if (!graph.setVertexData(1, "updated")) {
+        passed = false;
+        printFailureDetail("Expected setVertexData to succeed for existing vertex.");
+    }
+
+    if (!graph.getVertexData(1, data) || data != "updated") {
+        passed = false;
+        printFailureDetail("Expected vertex 1 data to be updated.");
+    }
+
+    if (!graph.getVertexData(2, data) || data != "two") {
+        passed = false;
+        printFailureDetail("Expected vertex 2 data to remain unchanged.");
+    }
+
+    printTestResult("testGraphSetExistingVertexData", passed);
+}
