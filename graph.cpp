@@ -416,12 +416,22 @@ bool Graph::isNeighbor(int id1, int id2) const {
     *
     * @param (int) id1 : the id of the first vertex
     * @param (int) id2 : the id of the second vertex
-    * @return (bool) success : true if id2 is listed as a neighbor of id1
+    * @return (bool) neighborFound : true if id2 is listed as a neighbor of id1
     * @exception na : na
     * @note na
     * ************************************************************************/
+    bool neighborFound = false;
+    int vertexIndex = findVertex(id1);
 
-    return false;
+    if (vertexIndex >=0) {
+        for (int i = 0; i < vertices[vertexIndex].neighbors.size() && !neighborFound; i++) {
+            if (vertices[vertexIndex].neighbors[i] == id2) {
+                neighborFound = true;
+            }
+        }
+    }
+
+    return neighborFound;
 }
 
 void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
