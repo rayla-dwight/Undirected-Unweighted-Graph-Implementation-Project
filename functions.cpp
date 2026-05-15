@@ -2216,3 +2216,44 @@ void testGraphIsConnectedDisconnectedGraph() {
 
     printTestResult("testGraphIsConnectedDisconnectedGraph", passed);
 }
+
+void testGraphIsConnectedWithIsolatedVertex() {
+    /*************************************************
+    * Tests isConnected when one vertex is isolated.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note A graph with multiple vertices and one isolated vertex is disconnected.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    graph.addEdge(1, 2);
+
+    if (graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected graph with isolated vertex 3 to be disconnected.");
+    }
+
+    if (!graph.containsVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected isolated vertex 3 to remain present.");
+    }
+
+    if (graph.getVertexCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 3 after isConnected.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 1 after isConnected.");
+    }
+
+    printTestResult("testGraphIsConnectedWithIsolatedVertex", passed);
+}
