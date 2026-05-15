@@ -228,3 +228,72 @@ void oracleRemoveNeighbor(std::vector<int>& neighbors, int id) {
         }
     }
 }
+
+bool validateGraphAgainstOracle(const Graph& graph,
+                                const std::vector<int>& oracleIds,
+                                const std::vector<std::string>& oracleData,
+                                const std::vector<std::vector<int>>& oracleNeighbors,
+                                int oracleEdgeCount) {
+    /*************************************************
+    * Validates the Graph against an independent oracle representation.
+    *
+    * @param (Graph) graph : Graph object being tested
+    * @param (vector<int>) oracleIds : vector of expected vertex ids
+    * @param (vector<string>) oracleData : vector of expected vertex data
+    * @param (vector<vector<int>>) oracleNeighbors : vector of expected neighbor lists
+    * @param (int) oracleEdgeCount : expected number of undirected edges
+    * @return (bool) valid : true if graph matches the oracle
+    * @exception na : na
+    * @note Used heavily by randomized stress tests.
+    *************************************************/
+    bool valid = true;
+    std::string actualData;
+
+    if (graph.getVertexCount() != static_cast<int>(oracleIds.size())) {
+        valid = false;
+        printFailureDetail("Graph vertex count does not match oracle vertex count.");
+    }
+
+    if (graph.getEdgeCount() != oracleEdgeCount) {
+        valid = false;
+        printFailureDetail("Graph edge count does not match oracle edge count.");
+    }
+
+    if (graph.isEmpty() != oracleIds.empty()) {
+        valid = false;
+        printFailureDetail("Graph empty state does not match oracle empty state.");
+    }
+
+    for (int i = 0; i < static_cast<int>(oracleIds.size()) && valid; i++) {
+        if (!graph.containsVertex(oracleIds[i])) {
+            valid = false;
+            printFailureDetail("Graph is missing an oracle vertex.");
+        }
+
+        actualData = "";
+
+        if (valid && !graph.getVertexData(oracleIds[i], actualData)) {
+            valid = false;
+            printFailureDetail("Graph failed to retrieve data for an oracle vertex.");
+        }
+
+        if (valid && actualData != oracleData[i]) {
+            valid = false;
+            printFailureDetail("Graph vertex data does not match oracle data.");
+        }
+
+        for (int j = 0; j < static_cast<int>(oracleNeighbors[i].size()) && valid; j++) {
+            if (!graph.hasEdge(oracleIds[i], oracleNeighbors[i][j])) {
+                valid = false;
+                printFailureDetail("Graph is missing an oracle edge.");
+            }
+
+            if (valid && !graph.hasEdge(oracleNeighbors[i][j], oracleIds[i])) {
+                valid = false;
+                printFailureDetail("Graph edge is not symmetric.");
+            }
+        }
+    }
+
+    return valid;
+}
