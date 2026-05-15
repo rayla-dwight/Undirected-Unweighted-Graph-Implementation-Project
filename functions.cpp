@@ -247,7 +247,6 @@ bool validateGraphAgainstOracle(const Graph& graph,
     * @note Used heavily by randomized stress tests.
     *************************************************/
     bool valid = true;
-    std::string actualData;
 
     if (graph.getVertexCount() != static_cast<int>(oracleIds.size())) {
         valid = false;
@@ -270,7 +269,7 @@ bool validateGraphAgainstOracle(const Graph& graph,
             printFailureDetail("Graph is missing an oracle vertex.");
         }
 
-        actualData = "";
+        std::string actualData = "";
 
         if (valid && !graph.getVertexData(oracleIds[i], actualData)) {
             valid = false;
@@ -316,8 +315,6 @@ void testGraphStartsEmpty() {
     Graph graph;
     bool passed = true;
     std::string data = "not cleared";
-    std::vector<int> breadthOrder;
-    std::vector<int> depthOrder;
 
     if (!graph.isEmpty()) {
         passed = false;
@@ -349,14 +346,14 @@ void testGraphStartsEmpty() {
         printFailureDetail("Expected getVertexData to fail on empty graph.");
     }
 
-    breadthOrder = graph.breadthFirstTraversal(1);
+    std::vector<int> breadthOrder = graph.breadthFirstTraversal(1);
 
     if (!breadthOrder.empty()) {
         passed = false;
         printFailureDetail("Expected BFS from missing vertex to return empty vector.");
     }
 
-    depthOrder = graph.depthFirstTraversal(1);
+    std::vector<int> depthOrder = graph.depthFirstTraversal(1);
 
     if (!depthOrder.empty()) {
         passed = false;
