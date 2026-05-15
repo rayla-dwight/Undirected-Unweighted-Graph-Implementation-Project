@@ -107,6 +107,10 @@ bool Graph::isEmpty() const {
     * ************************************************************************/
     bool empty = false;
 
+    if (getVertexCount() == 0) {
+        empty = true;
+    }
+
     return empty;
 }
 
