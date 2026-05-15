@@ -222,8 +222,13 @@ vector<int> Graph::depthFirstTraversal(int startId) const {
     * @exception na : na
     * @note na
     * ************************************************************************/
+    vector<int> depthOrder;
 
-    return vector<int>();
+    if (containsVertex(startId)) {
+        depthFirstTraversalHelper(startId, depthOrder);
+    }
+
+    return depthOrder;
 }
 
 /***************
