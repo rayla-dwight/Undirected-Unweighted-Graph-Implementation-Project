@@ -1071,3 +1071,40 @@ void testGraphRejectSelfEdge() {
 
     printTestResult("testGraphRejectSelfEdge", passed);
 }
+
+void testGraphRejectEdgeWithMissingFirstVertex() {
+    /*************************************************
+    * Tests adding an edge when the first vertex is missing.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures addEdge fails safely when id1 does not exist.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(2, "two");
+
+    if (graph.addEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected addEdge to fail when first vertex is missing.");
+    }
+
+    if (graph.hasEdge(1, 2) || graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected no edge to exist after failed addEdge.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after failed addEdge.");
+    }
+
+    if (graph.getVertexCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 1 after failed addEdge.");
+    }
+
+    printTestResult("testGraphRejectEdgeWithMissingFirstVertex", passed);
+}
