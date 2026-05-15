@@ -178,7 +178,7 @@ bool Graph::addVertex(int id, string data) {
 
 bool Graph::addEdge(int id1, int id2) {
     /* *************************************************************************
-    * This function adds an edge between two vertices
+    * This function adds an edge between two vertices.
     *
     * @param (int) id1 : the id of the first vertex
     * @param (int) id2 : the id of the second vertex
@@ -219,7 +219,7 @@ bool Graph::removeEdge(int id1, int id2) {
 
 bool Graph::setVertexData(int id, string data) {
     /* *************************************************************************
-    * This function sets/modifies the data attribute of a specified vertex.
+    * This function modifies the data attribute of a specified vertex.
     *
     * @param (int) id : the id of the vertex to modify
     * @param (string) data : the data to be assigned to the vertex
