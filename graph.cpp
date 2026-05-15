@@ -434,7 +434,7 @@ bool Graph::isNeighbor(int id1, int id2) const {
     return neighborFound;
 }
 
-void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
+void Graph::depthFirstTraversalHelper(int startId, vector<int>& verticesVisited) const {
     /* *************************************************************************
     * This helper function assists in tracking which vertices have been visited
     * during depth first traversal.
@@ -446,19 +446,36 @@ void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisite
     * @exception na : na
     * @note na
     * ************************************************************************/
+    int vertexIndex = findVertex(startId);
+    int neighborId;
+    bool alreadyVisited = false;
+
+    for (int i = 0; i < verticesVisited.size() && !alreadyVisited; i++) {
+        if (verticesVisited[i] == startId) {
+            alreadyVisited = true;
+        }
+    }
+
+    if (vertexIndex >=0 && !alreadyVisited) {
+        verticesVisited.push_back(startId);
+
+        for (int i = 0; i < vertices[vertexIndex].neighbors.size(); i++) {
+            neighborId = vertices[vertexIndex].neighbors[i];
+            alreadyVisited = false;
+
+            for (int j = 0; j < verticesVisited.size() && !alreadyVisited; j++) {
+                if (verticesVisited[j] == neighborId) {
+                    alreadyVisited = true;
+                }
+            }
+
+            if (!alreadyVisited) {
+                depthFirstTraversalHelper(startId, verticesVisited);
+            }
+        }
+    }
 }
 
 /***********************
 Private Setters/Mutators
 ***********************/
-void Graph::removeNeighbor(int id1, int id2) {
-    /* *************************************************************************
-    * This function removes id2 from id1's neighbor list
-    *
-    * @param (int) id1 : the id of the vertex whose neighbor list will be modified
-    * @param (int) id2 : the id of the neighbor to be removed
-    * @return na : na
-    * @exception na : na
-    * @note na
-    * ************************************************************************/
-}
