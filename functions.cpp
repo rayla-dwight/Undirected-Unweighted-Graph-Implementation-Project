@@ -541,3 +541,33 @@ void testGraphRejectDuplicateVertex() {
 
     printTestResult("testGraphRejectDuplicateVertex", passed);
 }
+
+void testGraphRejectEmptyVertexData() {
+    /*************************************************
+    * Tests that addVertex rejects empty string data.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Enforces the project invariant that vertex data must be non-empty.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    if (graph.addVertex(1, "")) {
+        passed = false;
+        printFailureDetail("Expected addVertex to reject empty data string.");
+    }
+
+    if (graph.containsVertex(1)) {
+        passed = false;
+        printFailureDetail("Expected graph to not contain vertex with rejected empty data.");
+    }
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 0 after rejected empty data.");
+    }
+
+    printTestResult("testGraphRejectEmptyVertexData", passed);
+}
