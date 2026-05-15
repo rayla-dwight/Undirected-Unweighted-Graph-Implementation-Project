@@ -2178,3 +2178,41 @@ void testGraphIsConnectedSimpleConnectedGraph() {
 
     printTestResult("testGraphIsConnectedSimpleConnectedGraph", passed);
 }
+
+void testGraphIsConnectedDisconnectedGraph() {
+    /*************************************************
+    * Tests isConnected on a disconnected graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Graph has two separate components.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(3, 4);
+
+    if (graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected graph with components 1-2 and 3-4 to be disconnected.");
+    }
+
+    if (graph.getVertexCount() != 4) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 4 after isConnected.");
+    }
+
+    if (graph.getEdgeCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 2 after isConnected.");
+    }
+
+    printTestResult("testGraphIsConnectedDisconnectedGraph", passed);
+}
