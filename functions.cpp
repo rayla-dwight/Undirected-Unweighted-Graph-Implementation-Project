@@ -2257,3 +2257,46 @@ void testGraphIsConnectedWithIsolatedVertex() {
 
     printTestResult("testGraphIsConnectedWithIsolatedVertex", passed);
 }
+
+void testGraphIsConnectedAfterAddingBridge() {
+    /*************************************************
+    * Tests isConnected after adding a bridge between components.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Adding edge 2-3 connects two previously separate components.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(3, 4);
+
+    if (graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected graph to be disconnected before bridge is added.");
+    }
+
+    if (!graph.addEdge(2, 3)) {
+        passed = false;
+        printFailureDetail("Expected bridge edge 2-3 to be added successfully.");
+    }
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected graph to become connected after adding bridge edge 2-3.");
+    }
+
+    if (graph.getEdgeCount() != 3) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 3 after adding bridge.");
+    }
+
+    printTestResult("testGraphIsConnectedAfterAddingBridge", passed);
+}
