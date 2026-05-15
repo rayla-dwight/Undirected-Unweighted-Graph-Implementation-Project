@@ -370,3 +370,40 @@ void testGraphStartsEmpty() {
 
     printTestResult("testGraphStartsEmpty", passed);
 }
+
+void testGraphClearOnEmptyGraph() {
+    /*************************************************
+    * Tests that clearing an already empty Graph is safe.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures clear does not damage the graph or create invalid state.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.clear();
+
+    if (!graph.isEmpty()) {
+        passed = false;
+        printFailureDetail("Expected graph to remain empty after clear.");
+    }
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 0 after clear.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after clear.");
+    }
+
+    if (!graph.isConnected()) {
+        passed = false;
+        printFailureDetail("Expected empty graph to remain connected after clear.");
+    }
+
+    printTestResult("testGraphClearOnEmptyGraph", passed);
+}
