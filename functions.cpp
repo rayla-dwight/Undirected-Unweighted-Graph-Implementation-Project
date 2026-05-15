@@ -3288,3 +3288,28 @@ void testGraphRandomizedClearAndRebuildStress() {
 
     printTestResult("testGraphRandomizedClearAndRebuildStress", passed);
 }
+
+
+void runGraphRandomizedTests() {
+    /*************************************************
+    * Runs all randomized Graph tests.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Executes randomized oracle-based stress testing for the Graph.
+    *************************************************/
+    printSectionHeader("GRAPH RANDOMIZED TESTS");
+
+    printTestHeader("testGraphRandomizedSmallStress");
+    testGraphRandomizedSmallStress();
+
+    printTestHeader("testGraphRandomizedMediumStress");
+    testGraphRandomizedMediumStress();
+
+    printTestHeader("testGraphRandomizedLargeStress");
+    testGraphRandomizedLargeStress();
+
+    printTestHeader("testGraphRandomizedClearAndRebuildStress");
+    testGraphRandomizedClearAndRebuildStress();
+}
