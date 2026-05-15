@@ -2359,3 +2359,37 @@ void testGraphIsConnectedAfterRemovingBridge() {
 
     printTestResult("testGraphIsConnectedAfterRemovingBridge", passed);
 }
+
+// Print method tests
+void testGraphPrintEmpty() {
+    /*************************************************
+    * Tests printGraph on an empty graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note This is a visual verification test. PASS means printGraph ran.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    std::cout << "Empty graph print output:" << std::endl;
+    graph.printGraph();
+
+    if (!graph.isEmpty()) {
+        passed = false;
+        printFailureDetail("Expected graph to remain empty after printGraph.");
+    }
+
+    if (graph.getVertexCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 0 after printGraph.");
+    }
+
+    if (graph.getEdgeCount() != 0) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 0 after printGraph.");
+    }
+
+    printTestResult("testGraphPrintEmpty", passed);
+}
