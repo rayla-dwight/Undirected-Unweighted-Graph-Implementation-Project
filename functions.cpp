@@ -1560,3 +1560,61 @@ void testGraphRemoveVertexFromChain() {
 
     printTestResult("testGraphRemoveVertexFromChain", passed);
 }
+
+void testGraphRemoveVertexFromCycle() {
+    /*************************************************
+    * Tests removing a vertex from a cycle.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures incident edges are removed and the remaining direct edge persists.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(2, 3);
+    graph.addEdge(3, 1);
+
+    if (!graph.removeVertex(2)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for cycle vertex.");
+    }
+
+    if (graph.containsVertex(2)) {
+        passed = false;
+        printFailureDetail("Expected vertex 2 to be removed.");
+    }
+
+    if (graph.hasEdge(1, 2) || graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-2 to be removed.");
+    }
+
+    if (graph.hasEdge(2, 3) || graph.hasEdge(3, 2)) {
+        passed = false;
+        printFailureDetail("Expected edge 2-3 to be removed.");
+    }
+
+    if (!graph.hasEdge(1, 3) || !graph.hasEdge(3, 1)) {
+        passed = false;
+        printFailureDetail("Expected edge 1-3 to remain after removing vertex 2.");
+    }
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 2 after removing one cycle vertex.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 1 after removing one vertex from triangle cycle.");
+    }
+
+    printTestResult("testGraphRemoveVertexFromCycle", passed);
+}
