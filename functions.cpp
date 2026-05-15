@@ -656,3 +656,35 @@ void testGraphSetExistingVertexData() {
 
     printTestResult("testGraphSetExistingVertexData", passed);
 }
+
+void testGraphSetMissingVertexData() {
+    /*************************************************
+    * Tests modifying data for a missing vertex.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures setVertexData fails safely for missing ids.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+
+    if (graph.setVertexData(999, "missing")) {
+        passed = false;
+        printFailureDetail("Expected setVertexData to fail for missing vertex.");
+    }
+
+    if (graph.getVertexCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain unchanged after failed set.");
+    }
+
+    if (graph.containsVertex(999)) {
+        passed = false;
+        printFailureDetail("Expected missing vertex to not be created by setVertexData.");
+    }
+
+    printTestResult("testGraphSetMissingVertexData", passed);
+}
