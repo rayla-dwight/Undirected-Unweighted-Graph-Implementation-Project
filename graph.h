@@ -9,6 +9,8 @@
 #define GRAPH_H
 
 #include <iostream>
+using std::cout;
+using std::endl;
 #include <queue>
 using std::queue;
 #include "vertex.h"

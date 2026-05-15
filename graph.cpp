@@ -151,10 +151,9 @@ bool Graph::isConnected() const {
     * @note na
     * ************************************************************************/
     bool connected = true;
-    vector<int> verticesVisited;
 
     if (!isEmpty()) {
-        verticesVisited = breadthFirstTraversal(vertices[0].vertex.id);
+        vector<int> verticesVisited = breadthFirstTraversal(vertices[0].vertex.id);
 
         if (verticesVisited.size() != vertices.size()) {
             connected = false;
@@ -174,26 +173,22 @@ vector<int> Graph::breadthFirstTraversal(int startId) const {
     * @note na
     * ************************************************************************/
     vector<int> breadthOrder;
-    queue<int> verticesToVisit;
-    int currentId;
-    int currentIndex;
-    int neighborId;
-    bool alreadyVisited;
 
     if (containsVertex(startId)) {
+        queue<int> verticesToVisit;
         verticesToVisit.push(startId);
         breadthOrder.push_back(startId);
 
         while (!verticesToVisit.empty()) {
-            currentId = verticesToVisit.front();
+            int currentId = verticesToVisit.front();
             verticesToVisit.pop();
 
-            currentIndex = findVertex(currentId);
+            int currentIndex = findVertex(currentId);
 
             if (currentIndex >= 0) {
                 for (int i = 0; i < vertices[currentIndex].neighbors.size(); i++) {
-                    neighborId = vertices[currentIndex].neighbors[i];
-                    alreadyVisited = false;
+                    int neighborId = vertices[currentIndex].neighbors[i];
+                    bool alreadyVisited = false;
 
                     for (int j = 0; j < breadthOrder.size() && !alreadyVisited; j++) {
                         if (breadthOrder[j] == neighborId) {
@@ -297,9 +292,9 @@ bool Graph::removeVertex(int id) {
     * ************************************************************************/
     bool success = false;
     int vertexIndex = findVertex(id);
-    int removedEdges = 0;
 
     if (vertexIndex >=0) {
+        int removedEdges = 0;
         removedEdges = vertices[vertexIndex].neighbors.size();
 
         for (int i = 0; i <vertices[vertexIndex].neighbors.size(); i++) {
@@ -385,6 +380,30 @@ void Graph::printGraph() const {
     * @exception na : na
     * @note na
     * ************************************************************************/
+    if (isEmpty()) {
+        cout << "Graph is empty." << endl;
+    } else {
+        cout << "Graph:" << endl;
+
+        for (int i = 0; i < vertices.size(); i++) {
+            cout << "Vertex " << vertices[i].vertex.id;
+            cout << " [" << vertices[i].vertex.data << "] -> ";
+
+            if (vertices[i].neighbors.empty()) {
+                cout << "none";
+            } else {
+                for (int j = 0; j < vertices[i].neighbors.size(); j++) {
+                    cout << vertices[i].neighbors[j];
+
+                    if (j < vertices[i].neighbors.size() - 1) {
+                        cout << ", ";
+                    }
+                }
+            }
+
+            cout << endl;
+        }
+    }
 }
 
 /************************
@@ -447,7 +466,6 @@ void Graph::depthFirstTraversalHelper(int startId, vector<int>& verticesVisited)
     * @note na
     * ************************************************************************/
     int vertexIndex = findVertex(startId);
-    int neighborId;
     bool alreadyVisited = false;
 
     for (int i = 0; i < verticesVisited.size() && !alreadyVisited; i++) {
@@ -460,7 +478,7 @@ void Graph::depthFirstTraversalHelper(int startId, vector<int>& verticesVisited)
         verticesVisited.push_back(startId);
 
         for (int i = 0; i < vertices[vertexIndex].neighbors.size(); i++) {
-            neighborId = vertices[vertexIndex].neighbors[i];
+            int neighborId = vertices[vertexIndex].neighbors[i];
             alreadyVisited = false;
 
             for (int j = 0; j < verticesVisited.size() && !alreadyVisited; j++) {
@@ -489,11 +507,11 @@ void Graph::removeNeighbor(int id1, int id2) {
     * @exception na : na
     * @note na
     * ************************************************************************/
-    bool removed = false;
     int vertexIndex =  findVertex(id1);
 
     if (vertexIndex >=0) {
-        for (int i = 0; i < vertices[vertexIndex].neighbors.size(); i++) {
+        bool removed = false;
+        for (int i = 0; i < vertices[vertexIndex].neighbors.size() && !removed; i++) {
             if (vertices[vertexIndex].neighbors[i] == id2) {
                 vertices[vertexIndex].neighbors.erase(vertices[vertexIndex].neighbors.begin() + i);
                 removed = true;
