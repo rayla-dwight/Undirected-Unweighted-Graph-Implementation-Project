@@ -1273,3 +1273,37 @@ void testGraphRemoveMissingEdge() {
 
     printTestResult("testGraphRemoveMissingEdge", passed);
 }
+
+void testGraphRemoveSelfEdge() {
+    /*************************************************
+    * Tests attempting to remove a self-edge.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures removeEdge rejects self-edge removal safely.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addEdge(1, 2);
+
+    if (graph.removeEdge(1, 1)) {
+        passed = false;
+        printFailureDetail("Expected removeEdge to fail for self-edge.");
+    }
+
+    if (!graph.hasEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected existing edge 1-2 to remain after self-edge removal attempt.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 1 after self-edge removal attempt.");
+    }
+
+    printTestResult("testGraphRemoveSelfEdge", passed);
+}
