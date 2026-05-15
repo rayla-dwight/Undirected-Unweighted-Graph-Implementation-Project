@@ -123,8 +123,9 @@ int Graph::getVertexCount() const {
     * @exception na : na
     * @note na
     * ************************************************************************/
+    int vertexCount = vertices.size();
 
-    return 0;
+    return vertexCount;
 }
 
 int Graph::getEdgeCount() const {
