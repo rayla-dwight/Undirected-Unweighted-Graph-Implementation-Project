@@ -264,7 +264,7 @@ int Graph::findVertex(int id) const {
     * This function finds a specified vertex in the graph.
     *
     * @param (int) id : the id of the vertex to find
-    * @return (bool) : true if the vertex exists
+    * @return (int) foundId : the id of the vertex if found, otherwise -1
     * @exception na : na
     * @note na
     * ************************************************************************/
@@ -278,7 +278,7 @@ bool Graph::isNeighbor(int id1, int id2) const {
     *
     * @param (int) id1 : the id of the first vertex
     * @param (int) id2 : the id of the second vertex
-    * @return (bool) : true if the two vertices have an edge between them
+    * @return (bool) : true if id2 is listed as a neighbor of id1
     * @exception na : na
     * @note na
     * ************************************************************************/
@@ -286,12 +286,12 @@ bool Graph::isNeighbor(int id1, int id2) const {
     return false;
 }
 
-void Graph::depthFirstTraversalHelper(int startId, vector<int>& verticesVisited) const {
+void Graph::depthFirstTraversalHelper(int currentId, vector<int>& verticesVisited) const {
     /* *************************************************************************
     * This helper function assists in tracking which vertices have been visited
     * during depth first traversal.
     *
-    * @param (int) startId : the id of the vertex to start traversal
+    * @param (int) startId : the id of the current vertex being visited
     * @param (vector<int>&) verticesVisited : a reference to an empty vector to add vertices
     *                                         in the order they are visited
     * @return na : na
@@ -305,12 +305,11 @@ Private Setters/Mutators
 ***********************/
 void Graph::removeNeighbor(int id1, int id2) {
     /* *************************************************************************
-    * This function removes the neighbor vertex of a specified vertex and the edge
-    * between them.
+    * This function removes id2 from id1's neighbor list
     *
-    * @param (int) id1 : the id of the first vertex
-    * @param (int) id2 : the id of the vertex to be removed
-    * @return (bool) : true if the neighbor and edge are successfully removed
+    * @param (int) id1 : the id of the vertex whose neighbor list will be modified
+    * @param (int) id2 : the id of the neighbor to be removed
+    * @return na : na
     * @exception na : na
     * @note na
     * ************************************************************************/
