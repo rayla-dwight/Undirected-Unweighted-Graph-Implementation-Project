@@ -140,3 +140,27 @@ bool vectorContains(const std::vector<int>& values, int target) {
 
     return found;
 }
+
+/**********************
+Oracle helper functions
+**********************/
+int findOracleVertex(const std::vector<int>& oracleIds, int id) {
+    /*************************************************
+    * Finds the index of an id in the oracle id vector.
+    *
+    * @param (vector<int> oracleIds : vector of expected vertex ids
+    * @param (int) id : id to locate
+    * @return (int) index : index of id if found, -1 otherwise
+    * @exception na : na
+    * @note Mirrors Graph::findVertex for the independent oracle.
+    *************************************************/
+    int index = -1;
+
+    for (int i = 0; i < static_cast<int>(oracleIds.size()) && index == -1; i++) {
+        if (oracleIds[i] == id) {
+            index = i;
+        }
+    }
+
+    return index;
+}
