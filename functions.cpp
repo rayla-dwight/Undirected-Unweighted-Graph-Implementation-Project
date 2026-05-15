@@ -799,3 +799,48 @@ void testGraphRemoveMissingVertex() {
 
     printTestResult("testGraphRemoveMissingVertex", passed);
 }
+
+void testGraphRemoveIsolatedVertex() {
+    /*************************************************
+    * Tests removing a vertex with no edges.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Ensures edge count remains unchanged when removing isolated vertex.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addEdge(1, 2);
+    graph.addVertex(3, "three");
+
+    if (!graph.removeVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected removeVertex to succeed for isolated vertex.");
+    }
+
+    if (graph.containsVertex(3)) {
+        passed = false;
+        printFailureDetail("Expected isolated vertex 3 to be removed.");
+    }
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to be 2 after removing isolated vertex.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to remain 1 after removing isolated vertex.");
+    }
+
+    if (!graph.hasEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected existing edge 1-2 to remain after removing isolated vertex.");
+    }
+
+    printTestResult("testGraphRemoveIsolatedVertex", passed);
+}
