@@ -488,7 +488,7 @@ void Graph::depthFirstTraversalHelper(int startId, vector<int>& verticesVisited)
             }
 
             if (!alreadyVisited) {
-                depthFirstTraversalHelper(startId, verticesVisited);
+                depthFirstTraversalHelper(neighborId, verticesVisited);
             }
         }
     }
