@@ -2040,3 +2040,49 @@ void testGraphDepthFirstTraversalConnectedGraph() {
 
     printTestResult("testGraphDepthFirstTraversalConnectedGraph", passed);
 }
+
+void testGraphDepthFirstTraversalDisconnectedGraph() {
+    /*************************************************
+    * Tests DFS traversal on a disconnected graph.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Traversal should only visit the connected component containing start.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+    std::vector<int> actual;
+    std::vector<int> expected;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+    graph.addVertex(3, "three");
+    graph.addVertex(4, "four");
+
+    graph.addEdge(1, 2);
+    graph.addEdge(3, 4);
+
+    expected.push_back(1);
+    expected.push_back(2);
+
+    actual = graph.depthFirstTraversal(1);
+
+    if (!vectorsMatch(actual, expected)) {
+        passed = false;
+        printFailureDetail("Expected DFS to stay within the start vertex component.");
+        std::cout << "Expected: ";
+        printVector(expected);
+        std::cout << std::endl;
+        std::cout << "Actual:   ";
+        printVector(actual);
+        std::cout << std::endl;
+    }
+
+    if (vectorContains(actual, 3) || vectorContains(actual, 4)) {
+        passed = false;
+        printFailureDetail("Expected DFS from vertex 1 to not visit disconnected vertices 3 or 4.");
+    }
+
+    printTestResult("testGraphDepthFirstTraversalDisconnectedGraph", passed);
+}
