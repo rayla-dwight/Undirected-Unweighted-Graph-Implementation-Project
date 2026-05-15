@@ -902,3 +902,48 @@ void testGraphVertexCountAccuracy() {
 
     printTestResult("testGraphVertexCountAccuracy", passed);
 }
+
+// Edge operation tests
+void testGraphAddSingleEdge() {
+    /*************************************************
+    * Tests adding a single edge between two vertices.
+    *
+    * @param na : na
+    * @return na : na
+    * @exception na : na
+    * @note Verifies addEdge, hasEdge symmetry, vertex count,
+    *       and edge count.
+    *************************************************/
+    Graph graph;
+    bool passed = true;
+
+    graph.addVertex(1, "one");
+    graph.addVertex(2, "two");
+
+    if (!graph.addEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected addEdge to succeed between existing vertices.");
+    }
+
+    if (!graph.hasEdge(1, 2)) {
+        passed = false;
+        printFailureDetail("Expected hasEdge(1, 2) to return true after addEdge.");
+    }
+
+    if (!graph.hasEdge(2, 1)) {
+        passed = false;
+        printFailureDetail("Expected hasEdge(2, 1) to return true for undirected edge.");
+    }
+
+    if (graph.getEdgeCount() != 1) {
+        passed = false;
+        printFailureDetail("Expected edge count to be 1 after adding one edge.");
+    }
+
+    if (graph.getVertexCount() != 2) {
+        passed = false;
+        printFailureDetail("Expected vertex count to remain 2 after adding edge.");
+    }
+
+    printTestResult("testGraphAddSingleEdge", passed);
+}
